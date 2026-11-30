@@ -12,8 +12,8 @@
   if (!ctx) return;
   document.body.insertBefore(canvas, document.body.firstChild);
 
-  var PITCH = 24;          // spacing of the imaginary pixel grid, in CSS px
-  var SIZE = 8;            // size of one lit pixel, in CSS px
+  var PITCH = 32;          // spacing of the imaginary pixel grid, in CSS px
+  var SIZE = 12;           // size of one lit pixel, in CSS px
   var TEXT_WIDTH = 928;    // width of the text column (58rem)
   var BLUE = '0,51,119', RED = '117,0,20';
   var w = 0, h = 0, cols = 0, rows = 0, spots = [], last = 0, pending = 0, raf = 0;
@@ -33,8 +33,8 @@
   function strengthAt(x) {
     var half = Math.min(TEXT_WIDTH, w) / 2;
     var d = Math.abs(x - w / 2) - (half - 80);
-    if (d <= 0) return 0.4;
-    return Math.min(1, 0.4 + d / 160 * 0.6);
+    if (d <= 0) return 0.45;
+    return Math.min(1, 0.45 + d / 160 * 0.55);
   }
 
   // New detections per second, about 11 on a laptop screen.
@@ -47,7 +47,7 @@
     spots.push({
       x: x, y: y, life: life, born: now - (age || 0) * life,
       color: Math.random() < 0.3 ? RED : BLUE,
-      peak: (0.18 + Math.random() * 0.18) * strengthAt(x + SIZE / 2)
+      peak: (0.24 + Math.random() * 0.2) * strengthAt(x + SIZE / 2)
     });
   }
 

@@ -41,14 +41,8 @@ a:focus-visible, canvas:focus-visible {
 
 p { margin: 0 0 1rem; }
 
-/* Keywords in running text: bold, with an MIT red underline */
-.kw {
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--mit);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
-}
+/* Keywords in running text: bold only */
+.kw { font-weight: 700; }
 
 /* Faint photon detections behind the page (drawn by bg.js) */
 .bg-photons {
