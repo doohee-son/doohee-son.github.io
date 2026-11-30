@@ -77,8 +77,8 @@ p { margin: 0 0 1rem; }
 }
 .brand, .brand:hover {
   font-family: var(--display);
-  font-size: 1.45rem;
-  font-weight: 600;
+  font-size: 1.6rem;
+  font-weight: 700;
   line-height: 1;
   color: var(--yonsei);
   text-decoration: none;
@@ -102,8 +102,8 @@ main.container { padding-top: 3.5rem; padding-bottom: 5rem; }
 /* Headings */
 .name {
   font-family: var(--display);
-  font-size: 3.5rem;
-  font-weight: 600;
+  font-size: 3.9rem;
+  font-weight: 700;
   line-height: 1;
   color: var(--yonsei);
   margin: 0 0 0.75rem;
@@ -153,6 +153,21 @@ h2 {
 .affiliations img { display: block; width: 100%; height: auto; }
 
 .surname { color: var(--mit); }
+
+/* Name: soft shadow, and letters that rise in one by one when a page opens */
+.name { text-shadow: 0 1px 1px rgba(0, 0, 0, 0.10), 0 6px 14px rgba(0, 0, 0, 0.16); }
+.brand, .brand:hover { text-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 3px 8px rgba(0, 0, 0, 0.12); }
+.rise-ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+  animation: rise 0.6s ease-out forwards;
+  animation-delay: calc(var(--i) * 60ms + 100ms);
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rise-ch { animation: none; opacity: 1; transform: none; }
+}
 
 .links { margin: 1.5rem 0 0; }
 .links .sep { color: var(--gray); margin: 0 0.55rem; }
@@ -260,7 +275,7 @@ h2 {
   .site-nav .container { flex-direction: column; align-items: flex-start; gap: 0.3rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }
   .nav-links { margin: 0; gap: 0.25rem 1.25rem; }
   main.container { padding-top: 2.25rem; }
-  .name { font-size: 2.9rem; }
+  .name { font-size: 3.2rem; }
   .page-title { font-size: 2.6rem; }
   h2 { font-size: 1.7rem; }
   .profile { float: none; width: 100%; max-width: 18.5rem; margin: 0 0 1.75rem; }
