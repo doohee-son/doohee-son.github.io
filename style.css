@@ -1,13 +1,13 @@
 /* Doo-Hee Son, personal academic site */
 
 :root {
-  --yonsei: #00205B;   /* Yonsei blue, official Pantone 281C */
-  --mit: #750014;      /* MIT red, official web color */
+  --yonsei: #003377;   /* Yonsei blue: the only blue on the site */
+  --mit: #750014;      /* MIT red: the only red on the site */
   --ink: #222;
   --gray: #666;
   --rule: #ddd;
   --bg: #fff;
-  --pixel: #e8ebf3;
+  --pixel: #ebebeb;
   --display: "Cormorant Garamond", Garamond, Georgia, serif;
   --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
 }
@@ -25,10 +25,11 @@ body {
   line-height: 1.7;
 }
 
+::selection { background: var(--yonsei); color: #fff; }
+
 a {
   color: var(--yonsei);
   text-decoration: underline;
-  text-decoration-color: rgba(0, 32, 91, 0.3);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -128,6 +129,8 @@ h2 {
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 4px 14px rgba(0, 0, 0, 0.08);
   background: var(--pixel);
 }
 .profile.missing { display: none; }
