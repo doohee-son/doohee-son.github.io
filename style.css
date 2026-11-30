@@ -135,15 +135,9 @@ h2 {
 }
 .profile.missing { display: none; }
 
-.affiliations {
-  display: grid;
-  justify-items: center;
-  gap: 1.1rem;
-  margin-top: 1.75rem;
-}
-.affiliations img { display: block; height: auto; }
-.affiliations .yonsei { width: 80%; }
-.affiliations .kist { width: 88%; }
+/* Combined Yonsei and KIST logo, as wide as the photo. */
+.affiliations { margin-top: 1.6rem; }
+.affiliations img { display: block; width: 100%; height: auto; }
 
 .surname { color: var(--mit); }
 
@@ -256,7 +250,7 @@ h2 {
   .name { font-size: 2.9rem; }
   .page-title { font-size: 2.6rem; }
   h2 { font-size: 1.7rem; }
-  .profile { float: none; width: 15rem; margin: 0 0 1.75rem; }
+  .profile { float: none; width: 100%; max-width: 18.5rem; margin: 0 0 1.75rem; }
   .news li { grid-template-columns: 1fr; gap: 0; }
   .pub { grid-template-columns: 1fr; gap: 0.35rem; }
   .pub-list.numbered .pub { grid-template-columns: auto 1fr; column-gap: 0.6rem; row-gap: 0.35rem; }
