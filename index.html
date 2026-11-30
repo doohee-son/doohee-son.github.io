@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <!-- style.css를 고칠 때마다 아래 v= 숫자를 하나씩 올려야 브라우저가 새 디자인을 바로 받아와 -->
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -28,11 +28,15 @@
 </nav>
 
 <main class="container">
-  <h1 class="name">Doo-Hee Son</h1>
+  <h1 class="name">Doo-Hee <span class="surname">Son</span></h1>
   <p class="role">Post-Master's Researcher, Yonsei University</p>
 
   <figure class="profile" id="profile">
     <img src="profile.jpg" alt="Portrait of Doo-Hee Son" width="240" height="320" onerror="document.getElementById('profile').classList.add('missing')">
+    <div class="affiliations">
+      <img class="yonsei" src="logo_yonsei.png" alt="Yonsei University" width="840" height="263">
+      <img class="kist" src="logo_kist.png" alt="Korea Institute of Science and Technology (KIST)" width="960" height="169">
+    </div>
   </figure>
 
   <p>I am a Post-Master's Researcher in the <a href="https://sites.google.com/view/adslab">Advanced Semiconductor Devices and Systems Lab</a> at the <a href="https://ee.yonsei.ac.kr/ee_en/index.do">School of Electrical and Electronic Engineering, Yonsei University</a>, advised by Prof. Myung-Jae Lee.</p>

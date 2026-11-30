@@ -123,7 +123,7 @@ h2 {
   width: 18.5rem;
   margin: 0.3rem 0 1.5rem 3rem;
 }
-.profile img {
+.profile > img {
   display: block;
   width: 100%;
   height: auto;
@@ -134,6 +134,18 @@ h2 {
   background: var(--pixel);
 }
 .profile.missing { display: none; }
+
+.affiliations {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  margin-top: 1.75rem;
+}
+.affiliations img { display: block; height: auto; }
+.affiliations .yonsei { width: 80%; }
+.affiliations .kist { width: 88%; }
+
+.surname { color: var(--mit); }
 
 .links { margin: 1.5rem 0 0; }
 .links .sep { color: var(--gray); margin: 0 0.55rem; }
