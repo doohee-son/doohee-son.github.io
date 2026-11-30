@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <!-- style.css를 고칠 때마다 아래 v= 숫자를 하나씩 올려야 브라우저가 새 디자인을 바로 받아와 -->
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -31,19 +31,19 @@
 
   <div class="research-intro">
     <div>
-      <p>A single-photon avalanche diode (SPAD) turns one photon into a measurable avalanche current, which makes it useful wherever light is scarce and timing matters: ranging, biomedical imaging, quantum optics, and space instruments. I work on CMOS SPADs across the whole device cycle, from TCAD simulation and chip design to electrical and optical characterization and gamma-ray irradiation tests.</p>
-      <p>My current work asks two questions: how junction engineering can make CMOS SPADs faster and more efficient, and how device structure can keep them reliable under the ionizing radiation they would meet in space.</p>
+      <p>A single-photon avalanche diode (SPAD) turns <strong class="kw">one photon</strong> into a measurable avalanche current, which makes it useful wherever light is scarce and timing matters: ranging, biomedical imaging, quantum optics, and space instruments. I work on CMOS SPADs across the <strong class="kw">whole device cycle</strong>, from TCAD simulation and chip design to electrical and optical characterization and gamma-ray irradiation tests.</p>
+      <p>My current work asks two questions: how junction engineering can make CMOS SPADs <strong class="kw">faster and more efficient</strong>, and how device structure can keep them <strong class="kw">reliable under the ionizing radiation</strong> they would meet in space.</p>
     </div>
     <div class="array">
-      <canvas id="array" width="240" height="240" role="img" tabindex="0"
-        aria-label="Decorative animation of single-photon counts on a 64 by 64 SPAD array forming the initials DHS. Press Enter to replay."></canvas>
+      <canvas id="array" width="240" height="240" role="img"
+        aria-label="Decorative animation: photon counts on a 64 by 64 SPAD array repeatedly form and erase the initials DHS and the words SINGLE PHOTON."></canvas>
     </div>
   </div>
 
   <section class="project" aria-labelledby="p3">
     <h2 id="p3">SPAD chip design and tape-outs</h2>
     <p class="period">2024 – present</p>
-    <p>I design SPAD test chips based on TCAD simulation, build the readout PCBs used to characterize them, and am currently developing an FPGA-based interface for chip-level measurements.</p>
+    <p>I design <strong class="kw">SPAD test chips</strong> based on TCAD simulation, build the <strong class="kw">readout PCBs</strong> used to characterize them, and am currently developing an <strong class="kw">FPGA-based interface</strong> for chip-level measurements.</p>
     <table class="tapeouts">
       <thead>
         <tr><th scope="col">Date</th><th scope="col">Process</th><th scope="col">Devices</th></tr>
@@ -61,15 +61,15 @@
   <section class="project" aria-labelledby="p1">
     <h2 id="p1">Radiation hardness of CMOS SPADs</h2>
     <p class="period">2024 – present</p>
-    <p>I study how gamma-ray total ionizing dose (TID) degrades CMOS SPADs and which device structures resist it. Using Sentaurus TCAD models of oxide-trapped charge and interface traps, I showed that a silicide layer over the Si/SiO₂ interface suppresses TID-induced interface-trap generation in back-illuminated SPADs.</p>
-    <p>For on-site gamma-ray irradiation tests at KAERI Jeongeup, I built a portable multi-channel setup with custom readout PCBs and selective shielding that monitors the dark count rate (DCR) in real time. SPADs with a physical guard ring and a pinning layer showed a far smaller DCR increase than conventional SPADs. Four SPAD variants based on these results are now integrated into a 64&nbsp;×&nbsp;64 SPAD array chip for array-level tests.</p>
-    <p class="credit">In collaboration with Dr. Minwook Seong (Korea Atomic Energy Research Institute), Dr. Inyong Kwon (Yonsei University), and Prof. Byungchoul Park (Myongji University), who designed the array's readout circuitry.</p>
+    <p>I study how <strong class="kw">gamma-ray total ionizing dose (TID)</strong> degrades CMOS SPADs and which device structures resist it. Using Sentaurus TCAD models of oxide-trapped charge and interface traps, I showed that a <strong class="kw">silicide layer</strong> over the Si/SiO₂ interface suppresses TID-induced interface-trap generation in back-illuminated SPADs.</p>
+    <p>For on-site gamma-ray irradiation tests at KAERI Jeongeup, I built a <strong class="kw">portable multi-channel setup</strong> with custom readout PCBs and selective shielding that monitors the dark count rate (DCR) in real time. SPADs with a <strong class="kw">physical guard ring and a pinning layer</strong> showed a <strong class="kw">far smaller DCR increase</strong> than conventional SPADs. Four SPAD variants based on these results are now integrated into a <strong class="kw">64&nbsp;×&nbsp;64 SPAD array chip</strong> for array-level tests.</p>
+    <p class="credit">The on-site irradiation tests were conducted in collaboration with Dr. Minwook Seong (Korea Atomic Energy Research Institute, Jeongeup) and Dr. Inyong Kwon (Yonsei University). The 64&nbsp;×&nbsp;64 SPAD array chip, including its readout circuitry, was implemented in collaboration with Prof. Byungchoul Park (Myongji University).</p>
   </section>
 
   <section class="project" aria-labelledby="p2">
     <h2 id="p2">SPAD performance in standard CMOS</h2>
     <p class="period">2022 – present</p>
-    <p>For mobile applications, I engineered the junction doping of a front-illuminated CMOS SPAD to lower its breakdown voltage, improving timing resolution while preserving photon detection probability (PDP) and DCR. The work combines TCAD simulation of doping profiles and electric-field distributions with measurements of <span class="nobr">I–V</span>, DCR, PDP, afterpulsing, timing jitter, and light emission, and builds on earlier back-end-of-line design studies of output contacts and metal layers.</p>
+    <p>For mobile applications, I engineered the junction doping of a front-illuminated CMOS SPAD to <strong class="kw">lower its breakdown voltage</strong>, improving <strong class="kw">timing resolution</strong> while preserving photon detection probability (PDP) and DCR. The work combines TCAD simulation of doping profiles and electric-field distributions with measurements of <span class="nobr">I–V</span>, DCR, PDP, afterpulsing, timing jitter, and light emission, and builds on earlier back-end-of-line design studies of output contacts and metal layers.</p>
     <p class="credit">A journal manuscript with EPFL and GLOBALFOUNDRIES Singapore is in submission to <i>Optics Express</i>.</p>
   </section>
 </main>
@@ -79,21 +79,31 @@
 </footer>
 
 <script>
+/* A 64 x 64 SPAD array that keeps counting photons: the initials DHS build up,
+   the detections are removed in reverse order, then SINGLE PHOTON builds up and
+   is removed the same way, and the cycle repeats. */
 (function () {
   var canvas = document.getElementById('array');
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
-  var N = 64;
-  var TOTAL_STEPS = 150;      // photon batches in one run
-  var TRIALS_PER_STEP = 160;  // photon arrivals per batch
-  var DURATION = 2600;        // ms
-  var DARK = 0.025;          // relative dark count probability
-  var LABEL = 'DHS';         // letters that emerge from the photon counts
-  // Only the site's two colors are used, at full strength: Yonsei blue and MIT red.
-  var COLORS = { pixel: '#EBEBEB', photon: '#003377', hit: '#750014' };
+
+  var N = 64;                  // 64 x 64 pixels
+  var WORDS = [['DHS'], ['SINGLE', 'PHOTON']];
+  var BUILD = 2600;            // ms, photons pile up until the word appears
+  var HOLD = 1600;             // ms, the word stays
+  var REWIND = 2000;           // ms, detections are removed in reverse order
+  var REST = 600;              // ms, empty array before the next word
+  var TOTAL_STEPS = 150;       // photon batches during BUILD
+  var TRIALS_PER_STEP = 360;   // photon arrivals per batch
+  var DARK = 0.02;             // relative dark count probability
+  // Site colours. Lighter shades come from mixing them with the grey pixel.
+  var GREY = [235, 235, 235], BLUE = [0, 51, 119], RED = [117, 0, 20];
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var weights, counts, flash, rand, stepsDone, startTime, running = false, size = 0, scale = 1;
+  var counts = new Float32Array(N * N), flash = new Float32Array(N * N);
+  var events = [], rand, masks, word = 0, cycle = 0, phase = 'build', phaseStart = 0;
+  var stepsDone = 0, toRemove = 0, removed = 0, norm = 4, size = 0, scale = 1;
+  var raf = 0, pausedAt = 0, onScreen = true;
 
   function mulberry32(a) {
     return function () {
@@ -104,42 +114,102 @@
     };
   }
 
-  function buildWeights() {
+  // Draw the word at 4x resolution and average it down to 64 x 64 weights.
+  function buildMask(lines) {
+    var S = 4, W = N * S, two = lines.length > 1;
     var off = document.createElement('canvas');
-    off.width = N; off.height = N;
+    off.width = W; off.height = W;
     var o = off.getContext('2d');
     var family = '"Helvetica Neue", Arial, sans-serif';
-    var fontSize = 48;
+    var squeeze = two ? 0.82 : 1;
+    var fontSize = (two ? 24 : 48) * S;
+    var maxWidth = (two ? 60 : 58) * S;
     o.font = '700 ' + fontSize + 'px ' + family;
-    var w = o.measureText(LABEL).width;
-    if (w > 58) { fontSize = Math.floor(fontSize * 58 / w); o.font = '700 ' + fontSize + 'px ' + family; }
+    var widest = 0;
+    lines.forEach(function (l) { widest = Math.max(widest, o.measureText(l).width * squeeze); });
+    if (widest > maxWidth) {
+      fontSize = Math.floor(fontSize * maxWidth / widest);
+      o.font = '700 ' + fontSize + 'px ' + family;
+    }
     o.textAlign = 'center';
     o.textBaseline = 'middle';
     o.fillStyle = '#000';
-    o.fillText(LABEL, N / 2, N / 2 + 1);
-    var data = o.getImageData(0, 0, N, N).data;
+    var lineHeight = fontSize * 1.12;
+    var top = W / 2 - (lines.length - 1) * lineHeight / 2 + S;
+    lines.forEach(function (l, k) {
+      o.save();
+      o.translate(W / 2, top + k * lineHeight);
+      o.scale(squeeze, 1);
+      o.fillText(l, 0, 0);
+      o.restore();
+    });
+    var data = o.getImageData(0, 0, W, W).data;
     var out = new Float32Array(N * N);
-    for (var i = 0; i < N * N; i++) {
-      var a = data[i * 4 + 3] / 255;
-      a = a > 0.45 ? 1 : a * 0.4;  // sharpen the letter edges
-      out[i] = DARK + (1 - DARK) * a;
+    for (var y = 0; y < N; y++) {
+      for (var x = 0; x < N; x++) {
+        var sum = 0;
+        for (var dy = 0; dy < S; dy++) {
+          for (var dx = 0; dx < S; dx++) sum += data[((y * S + dy) * W + x * S + dx) * 4 + 3];
+        }
+        var a = sum / (S * S * 255);
+        a = a > 0.45 ? 1 : a * 0.4;  // sharpen the letter edges
+        out[y * N + x] = DARK + (1 - DARK) * a;
+      }
     }
     return out;
   }
 
-  function reset() {
-    counts = new Float32Array(N * N);
-    flash = new Float32Array(N * N);
-    rand = mulberry32(5);
-    stepsDone = 0;
+  function startWord(now) {
+    counts.fill(0);
+    flash.fill(0);
+    events.length = 0;
+    rand = mulberry32(5 + cycle * 101);
+    stepsDone = 0; removed = 0; norm = 4;
+    phase = 'build';
+    phaseStart = now;
   }
 
-  function step() {
+  function step(weights) {
     for (var k = 0; k < TRIALS_PER_STEP; k++) {
       var i = (rand() * N * N) | 0;
-      if (rand() < weights[i]) { counts[i] += 1; flash[i] = 1; }
+      if (rand() < weights[i]) { counts[i] += 1; flash[i] = 1; events.push(i); }
     }
     stepsDone++;
+  }
+
+  // Occasional stray detections so the array never looks frozen.
+  function sparkle(n, strength) {
+    for (var k = 0; k < n; k++) {
+      var i = (Math.random() * N * N) | 0;
+      if (flash[i] < strength) flash[i] = strength;
+    }
+  }
+
+  function update(now) {
+    var t = now - phaseStart;
+    if (phase === 'build') {
+      var due = Math.min(TOTAL_STEPS, Math.floor(t / BUILD * TOTAL_STEPS));
+      while (stepsDone < due) step(masks[word]);
+      var max = 0;
+      for (var j = 0; j < counts.length; j++) if (counts[j] > max) max = counts[j];
+      norm = Math.max(4, max * 0.85);
+      if (stepsDone >= TOTAL_STEPS) { phase = 'hold'; phaseStart = now; }
+    } else if (phase === 'hold') {
+      sparkle(2, 0.55);
+      if (t >= HOLD) { phase = 'rewind'; phaseStart = now; toRemove = events.length; removed = 0; }
+    } else if (phase === 'rewind') {
+      var target = Math.min(toRemove, Math.floor(t / REWIND * toRemove));
+      while (removed < target) {
+        var i = events.pop();
+        counts[i] -= 1;
+        if (flash[i] < 0.45) flash[i] = 0.45;
+        removed++;
+      }
+      if (removed >= toRemove) { phase = 'rest'; phaseStart = now; }
+    } else {
+      sparkle(1, 0.4);
+      if (t >= REST) { word = (word + 1) % WORDS.length; cycle++; startWord(now); }
+    }
   }
 
   function resize() {
@@ -154,72 +224,76 @@
 
   function snap(v) { return Math.round(v * scale) / scale; }
 
-  // Each pixel is drawn in one solid color: grey (no photon yet),
-  // Yonsei blue (counted at least once), or MIT red (a fresh detection).
-  function draw(withFlash) {
-    var pitch = size / N;
-    var cell = pitch * 0.8;
+  function draw() {
+    var pitch = size / N, cell = pitch * 0.8;
     ctx.clearRect(0, 0, size, size);
     for (var y = 0; y < N; y++) {
       for (var x = 0; x < N; x++) {
         var i = y * N + x;
-        var color = COLORS.pixel;
-        if (counts[i] > 0) color = COLORS.photon;
-        if (withFlash && flash[i] > 0.35) color = COLORS.hit;
+        var r = GREY[0], g = GREY[1], b = GREY[2];
+        if (counts[i] > 0) {
+          var a = 0.14 + 0.86 * Math.min(1, counts[i] / norm);
+          r += (BLUE[0] - r) * a; g += (BLUE[1] - g) * a; b += (BLUE[2] - b) * a;
+        }
+        if (flash[i] > 0.04) {
+          var f = 0.95 * flash[i];
+          r += (RED[0] - r) * f; g += (RED[1] - g) * f; b += (RED[2] - b) * f;
+        }
+        ctx.fillStyle = 'rgb(' + Math.round(r) + ',' + Math.round(g) + ',' + Math.round(b) + ')';
         var x0 = snap(x * pitch), y0 = snap(y * pitch);
         var x1 = snap(x * pitch + cell), y1 = snap(y * pitch + cell);
-        ctx.fillStyle = color;
         ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
       }
     }
   }
 
-  function frame(t) {
-    if (!startTime) startTime = t;
-    var due = Math.min(TOTAL_STEPS, Math.floor((t - startTime) / DURATION * TOTAL_STEPS));
-    while (stepsDone < due) step();
-    draw(true);
-    for (var i = 0; i < flash.length; i++) flash[i] *= 0.78;
-    if (stepsDone < TOTAL_STEPS) {
-      requestAnimationFrame(frame);
-    } else {
-      draw(false);
-      running = false;
-    }
+  function loop(now) {
+    update(now);
+    draw();
+    for (var i = 0; i < flash.length; i++) flash[i] *= 0.82;
+    raf = requestAnimationFrame(loop);
   }
 
-  function run() {
-    if (running) return;
-    reset();
-    if (reduceMotion) {
-      while (stepsDone < TOTAL_STEPS) step();
-      draw(false);
-      return;
-    }
-    running = true;
-    startTime = 0;
-    requestAnimationFrame(frame);
+  function play() {
+    if (raf || !onScreen || document.hidden) return;
+    if (pausedAt) { phaseStart += performance.now() - pausedAt; pausedAt = 0; }
+    raf = requestAnimationFrame(loop);
   }
 
-  function init() {
-    if (weights) return;
-    weights = buildWeights();
-    resize();
-    run();
+  function pause() {
+    if (!raf) return;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    pausedAt = performance.now();
   }
 
-  canvas.addEventListener('click', run);
-  canvas.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(); }
-  });
-  window.addEventListener('resize', function () {
-    if (!weights) return;
-    resize();
-    draw(false);
-  });
+  masks = WORDS.map(buildMask);
+  resize();
 
-  init();
+  if (reduceMotion) {
+    startWord(0);
+    while (stepsDone < TOTAL_STEPS) step(masks[0]);
+    var max = 0;
+    for (var j = 0; j < counts.length; j++) if (counts[j] > max) max = counts[j];
+    norm = Math.max(4, max * 0.85);
+    draw();
+    window.addEventListener('resize', function () { resize(); draw(); });
+    return;
+  }
+
+  startWord(performance.now());
+  play();
+
+  window.addEventListener('resize', function () { resize(); draw(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); else play(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[0].isIntersecting;
+      if (onScreen) play(); else pause();
+    }).observe(canvas);
+  }
 })();
 </script>
+<script src="bg.js?v=1" defer></script>
 </body>
 </html>

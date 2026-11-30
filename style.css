@@ -41,6 +41,25 @@ a:focus-visible, canvas:focus-visible {
 
 p { margin: 0 0 1rem; }
 
+/* Keywords in running text: bold, with an MIT red underline */
+.kw {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--mit);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+/* Faint photon detections behind the page (drawn by bg.js) */
+.bg-photons {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
 .container {
   max-width: 58rem;
   margin: 0 auto;
@@ -207,7 +226,7 @@ h2 {
   align-items: start;
 }
 .array { margin: 0.4rem 0 0; width: 15rem; }
-.array canvas { display: block; width: 15rem; height: 15rem; cursor: pointer; }
+.array canvas { display: block; width: 15rem; height: 15rem; }
 .project { margin-top: 4rem; }
 .project h2 { margin-top: 0; }
 .project .period { color: var(--gray); margin: 0 0 1rem; }
