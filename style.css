@@ -154,19 +154,33 @@ h2 {
 
 .surname { color: var(--mit); }
 
-/* Name: soft shadow, and letters that rise in one by one when a page opens */
+/* Name: soft shadow on every page */
 .name { text-shadow: 0 1px 1px rgba(0, 0, 0, 0.10), 0 6px 14px rgba(0, 0, 0, 0.16); }
 .brand, .brand:hover { text-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 3px 8px rgba(0, 0, 0, 0.12); }
-.rise-ch {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(0.35em);
-  animation: rise 0.6s ease-out forwards;
-  animation-delay: calc(var(--i) * 60ms + 100ms);
+
+/* About page name: a band of light sweeps across it once when the page opens */
+.name.shine { position: relative; display: inline-block; }
+.name.shine::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  pointer-events: none;
+  animation: sweep 1.6s ease-in-out 0.5s 1 forwards;
 }
-@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes sweep { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .rise-ch { animation: none; opacity: 1; transform: none; }
+  .name.shine::after { display: none; }
 }
 
 .links { margin: 1.5rem 0 0; }
