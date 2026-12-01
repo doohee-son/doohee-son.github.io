@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <!-- style.css를 고칠 때마다 아래 v= 숫자를 하나씩 올려야 브라우저가 새 디자인을 바로 받아와 -->
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -63,6 +63,21 @@
     <p class="period">2024 – present</p>
     <p>I study how <strong class="kw">gamma-ray total ionizing dose (TID)</strong> degrades CMOS SPADs and which device structures resist it. Using Sentaurus TCAD models of oxide-trapped charge and interface traps, I showed that a <strong class="kw">silicide layer</strong> over the Si/SiO₂ interface suppresses TID-induced interface-trap generation in back-illuminated SPADs.</p>
     <p>For on-site gamma-ray irradiation tests at KAERI Jeongeup, I built a <strong class="kw">portable multi-channel setup</strong> with custom readout PCBs and selective shielding that monitors the dark count rate (DCR) in real time. SPADs with a <strong class="kw">physical guard ring and a pinning layer</strong> showed a <strong class="kw">far smaller DCR increase</strong> than conventional SPADs. Four SPAD variants based on these results are now integrated into a <strong class="kw">64&nbsp;×&nbsp;64 SPAD array chip</strong> for array-level tests.</p>
+    <!-- 사진 7장: 첫 줄 1~4, 둘째 줄 5~7. --r 값은 사진의 가로/세로 비율이야.
+         둘째 줄 5~7은 정사각형 사진을 두 줄 높이가 같아지도록 위아래만 살짝 잘라서 보여줘. -->
+    <div class="photos" role="group" aria-label="Photos of the on-site irradiation test setup">
+      <div class="photo-row">
+        <div class="photo" style="--r: 0.75"><img src="radiation_1.jpg" alt="Oscilloscope and DC power supplies used to bias the SPADs and monitor their output pulses" width="630" height="840" loading="lazy" decoding="async"></div>
+        <div class="photo" style="--r: 1.3333"><img src="radiation_2.jpg" alt="Laptops and USB data-acquisition units logging counts from each channel" width="1120" height="840" loading="lazy" decoding="async"></div>
+        <div class="photo" style="--r: 1"><img src="radiation_3.jpg" alt="Hand-built breadboard readout with labeled SPAD anode, cathode, and oscilloscope connections" width="840" height="840" loading="lazy" decoding="async"></div>
+        <div class="photo" style="--r: 1"><img src="radiation_4.jpg" alt="Custom readout PCB for the low-dose gamma-ray tests, with labeled coaxial outputs" width="840" height="840" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="photo-row">
+        <div class="photo" style="--r: 1.374; --y: 55%"><img src="radiation_5.jpg" alt="Inside the light-tight test box: chip sockets, readout boards, and labeled coaxial cables" width="840" height="840" loading="lazy" decoding="async"></div>
+        <div class="photo" style="--r: 1.374; --y: 45%"><img src="radiation_6.jpg" alt="The light-tight test box on a stand in the gamma-ray irradiation room" width="840" height="840" loading="lazy" decoding="async"></div>
+        <div class="photo" style="--r: 1.374; --y: 55%"><img src="radiation_7.jpg" alt="Lead blocks arranged along laser alignment lines in the irradiation room" width="840" height="840" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
     <p class="credit">The on-site irradiation tests were conducted in collaboration with Dr. Minwook Seong (Korea Atomic Energy Research Institute, Jeongeup) and Dr. Inyong Kwon (Yonsei University). The 64&nbsp;×&nbsp;64 SPAD array chip, including its readout circuitry, was implemented in collaboration with Prof. Byungchoul Park (Myongji University).</p>
   </section>
 
@@ -79,31 +94,48 @@
 </footer>
 
 <script>
-/* A 64 x 64 SPAD array that keeps counting photons: the initials DHS build up,
-   the detections are removed in reverse order, then SINGLE PHOTON builds up and
-   is removed the same way, and the cycle repeats. */
+/* A 64 x 64 SPAD array that keeps counting photons: the initials DHS build up in
+   MIT red, the detections are removed in reverse order, then SINGLE PHOTON builds
+   up in Yonsei blue and is removed the same way, and the cycle repeats.
+   While a word builds up, photons arrive slowly at first, fastest in the middle and
+   slowly again at the end, and every pixel eases toward its new colour, so the word
+   settles in gently. While it is removed, detections leave at a steady pace and each
+   one gives a short flash. Fresh detections flash in the other site colour. */
 (function () {
   var canvas = document.getElementById('array');
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
 
   var N = 64;                  // 64 x 64 pixels
-  var WORDS = [['DHS'], ['SINGLE', 'PHOTON']];
-  var BUILD = 2600;            // ms, photons pile up until the word appears
-  var HOLD = 1600;             // ms, the word stays
+  var BUILD = 3200;            // ms, photons pile up until the word appears
+  var HOLD = 1800;             // ms, the word stays
   var REWIND = 2000;           // ms, detections are removed in reverse order
   var REST = 600;              // ms, empty array before the next word
   var TOTAL_STEPS = 150;       // photon batches during BUILD
-  var TRIALS_PER_STEP = 360;   // photon arrivals per batch
+  var TRIALS_PER_STEP = 240;   // photon arrivals per batch, about 9 counts per letter pixel
   var DARK = 0.02;             // relative dark count probability
+  var K = 6;                   // counts at which a pixel reaches about two thirds of its full colour
+  var FADE = 0.12;             // share of its remaining colour change a pixel makes per 60 Hz frame
+  var GLOW = 0.8;              // share of a detection flash left after each 60 Hz frame
+  var FLASH_MIX = 0.75;        // how strongly a brand-new detection shows the flash colour
   // Site colours. Lighter shades come from mixing them with the grey pixel.
   var GREY = [235, 235, 235], BLUE = [0, 51, 119], RED = [117, 0, 20];
+  // Each word settles into one site colour; its detections flash in the other.
+  var WORDS = [
+    { lines: ['DHS'], ink: RED, spark: BLUE },
+    { lines: ['SINGLE', 'PHOTON'], ink: BLUE, spark: RED }
+  ];
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var counts = new Float32Array(N * N), flash = new Float32Array(N * N);
+  var counts = new Uint16Array(N * N);   // detections per pixel
+  var shown = new Float32Array(N * N);   // colour level on screen, easing toward the counts
+  var flash = new Float32Array(N * N);   // flash of a fresh detection
+  var LEVEL = new Float32Array(256);     // colour level for each count: rises, then levels off
+  for (var c = 0; c < LEVEL.length; c++) LEVEL[c] = 1 - Math.exp(-c / K);
+
   var events = [], rand, masks, word = 0, cycle = 0, phase = 'build', phaseStart = 0;
-  var stepsDone = 0, toRemove = 0, removed = 0, norm = 4, size = 0, scale = 1;
-  var raf = 0, pausedAt = 0, onScreen = true;
+  var stepsDone = 0, toRemove = 0, removed = 0, size = 0, scale = 1;
+  var raf = 0, last = 0, pausedAt = 0, onScreen = true;
 
   function mulberry32(a) {
     return function () {
@@ -112,6 +144,12 @@
       t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
       return ((t ^ t >>> 14) >>> 0) / 4294967296;
     };
+  }
+
+  // Slow start, quick middle, slow finish.
+  function ease(u) {
+    u = u < 0 ? 0 : u > 1 ? 1 : u;
+    return u * u * (3 - 2 * u);
   }
 
   // Draw the word at 4x resolution and average it down to 64 x 64 weights.
@@ -161,10 +199,9 @@
 
   function startWord(now) {
     counts.fill(0);
-    flash.fill(0);
     events.length = 0;
     rand = mulberry32(5 + cycle * 101);
-    stepsDone = 0; removed = 0; norm = 4;
+    stepsDone = 0; removed = 0;
     phase = 'build';
     phaseStart = now;
   }
@@ -177,37 +214,36 @@
     stepsDone++;
   }
 
-  // Occasional stray detections so the array never looks frozen.
+  // Occasional stray detections so the array never looks frozen. n may be fractional.
   function sparkle(n, strength) {
-    for (var k = 0; k < n; k++) {
+    var k = Math.floor(n) + (Math.random() < n - Math.floor(n) ? 1 : 0);
+    while (k-- > 0) {
       var i = (Math.random() * N * N) | 0;
       if (flash[i] < strength) flash[i] = strength;
     }
   }
 
-  function update(now) {
+  function update(now, dt) {
     var t = now - phaseStart;
     if (phase === 'build') {
-      var due = Math.min(TOTAL_STEPS, Math.floor(t / BUILD * TOTAL_STEPS));
+      var due = Math.round(TOTAL_STEPS * ease(t / BUILD));
       while (stepsDone < due) step(masks[word]);
-      var max = 0;
-      for (var j = 0; j < counts.length; j++) if (counts[j] > max) max = counts[j];
-      norm = Math.max(4, max * 0.85);
-      if (stepsDone >= TOTAL_STEPS) { phase = 'hold'; phaseStart = now; }
+      if (t >= BUILD) { phase = 'hold'; phaseStart = now; }
     } else if (phase === 'hold') {
-      sparkle(2, 0.55);
+      sparkle(dt * 0.08, 0.45);
       if (t >= HOLD) { phase = 'rewind'; phaseStart = now; toRemove = events.length; removed = 0; }
     } else if (phase === 'rewind') {
+      // Detections leave at a steady pace, each with a short flash.
       var target = Math.min(toRemove, Math.floor(t / REWIND * toRemove));
       while (removed < target) {
         var i = events.pop();
         counts[i] -= 1;
-        if (flash[i] < 0.45) flash[i] = 0.45;
+        if (flash[i] < 0.57) flash[i] = 0.57;
         removed++;
       }
       if (removed >= toRemove) { phase = 'rest'; phaseStart = now; }
     } else {
-      sparkle(1, 0.4);
+      sparkle(dt * 0.06, 0.5);
       if (t >= REST) { word = (word + 1) % WORDS.length; cycle++; startWord(now); }
     }
   }
@@ -224,20 +260,29 @@
 
   function snap(v) { return Math.round(v * scale) / scale; }
 
-  function draw() {
+  // dt is the time since the last frame in ms. A negative dt jumps straight to the target colours.
+  // Colours ease in while a word builds up and change at once while it is removed.
+  function draw(dt) {
+    var crisp = dt < 0 || phase === 'rewind' || phase === 'rest';
+    var follow = crisp ? 1 : 1 - Math.pow(1 - FADE, dt / 16.7);
+    var keep = Math.pow(GLOW, Math.max(0, dt) / 16.7);
+    var ink = WORDS[word].ink, spark = WORDS[word].spark;
     var pitch = size / N, cell = pitch * 0.8;
     ctx.clearRect(0, 0, size, size);
     for (var y = 0; y < N; y++) {
       for (var x = 0; x < N; x++) {
         var i = y * N + x;
-        var r = GREY[0], g = GREY[1], b = GREY[2];
-        if (counts[i] > 0) {
-          var a = 0.14 + 0.86 * Math.min(1, counts[i] / norm);
-          r += (BLUE[0] - r) * a; g += (BLUE[1] - g) * a; b += (BLUE[2] - b) * a;
-        }
-        if (flash[i] > 0.04) {
-          var f = 0.95 * flash[i];
-          r += (RED[0] - r) * f; g += (RED[1] - g) * f; b += (RED[2] - b) * f;
+        shown[i] += (LEVEL[counts[i] < 255 ? counts[i] : 255] - shown[i]) * follow;
+        var a = 0.95 * shown[i];
+        var r = GREY[0] + (ink[0] - GREY[0]) * a;
+        var g = GREY[1] + (ink[1] - GREY[1]) * a;
+        var b = GREY[2] + (ink[2] - GREY[2]) * a;
+        if (flash[i] > 0.02) {
+          var m = FLASH_MIX * flash[i];
+          r += (spark[0] - r) * m; g += (spark[1] - g) * m; b += (spark[2] - b) * m;
+          flash[i] *= keep;
+        } else {
+          flash[i] = 0;
         }
         ctx.fillStyle = 'rgb(' + Math.round(r) + ',' + Math.round(g) + ',' + Math.round(b) + ')';
         var x0 = snap(x * pitch), y0 = snap(y * pitch);
@@ -248,15 +293,17 @@
   }
 
   function loop(now) {
-    update(now);
-    draw();
-    for (var i = 0; i < flash.length; i++) flash[i] *= 0.82;
+    var dt = last ? Math.min(50, now - last) : 16.7;
+    last = now;
+    update(now, dt);
+    draw(dt);
     raf = requestAnimationFrame(loop);
   }
 
   function play() {
     if (raf || !onScreen || document.hidden) return;
     if (pausedAt) { phaseStart += performance.now() - pausedAt; pausedAt = 0; }
+    last = 0;
     raf = requestAnimationFrame(loop);
   }
 
@@ -267,24 +314,22 @@
     pausedAt = performance.now();
   }
 
-  masks = WORDS.map(buildMask);
+  masks = WORDS.map(function (w) { return buildMask(w.lines); });
   resize();
 
   if (reduceMotion) {
     startWord(0);
     while (stepsDone < TOTAL_STEPS) step(masks[0]);
-    var max = 0;
-    for (var j = 0; j < counts.length; j++) if (counts[j] > max) max = counts[j];
-    norm = Math.max(4, max * 0.85);
-    draw();
-    window.addEventListener('resize', function () { resize(); draw(); });
+    flash.fill(0);
+    draw(-1);
+    window.addEventListener('resize', function () { resize(); draw(0); });
     return;
   }
 
   startWord(performance.now());
   play();
 
-  window.addEventListener('resize', function () { resize(); draw(); });
+  window.addEventListener('resize', function () { resize(); draw(0); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); else play(); });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
