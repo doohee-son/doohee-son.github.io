@@ -57,6 +57,10 @@
     var box = el.getBoundingClientRect();
     var cs = getComputedStyle(el);
     var size = parseFloat(cs.fontSize);
+    // The name is stretched sideways (scaleX in style.css). Screen positions are
+    // divided by the stretch to get positions inside the heading.
+    var sx = 1, tm = /matrix\(\s*([-\d.e]+)/.exec(cs.transform || '');
+    if (tm) sx = parseFloat(tm[1]) || 1;
     var lh = parseFloat(cs.lineHeight);
     if (!(lh > 0)) lh = size * 1.2;
     var probe = document.createElement('span');
@@ -88,14 +92,14 @@
         var text = upper ? ch.toUpperCase() : ch;
         if (text !== text.toUpperCase()) lower = true;
         chars.push({
-          text: text, x: r.left - box.left, w: r.width, lineTop: lineTop, base: lineTop + base0,
+          text: text, x: (r.left - box.left) / sx, w: r.width / sx, lineTop: lineTop, base: lineTop + base0,
           fs: fs, lh: ps.lineHeight, va: ps.verticalAlign, raise: raise, sw: sw,
           font: font(fs), color: rgbOf(ps.color), fill: 0
         });
       }
     }
     return {
-      box: box, size: size, lh: lh, chars: chars, shadow: parseShadow(cs.textShadow),
+      box: box, size: size, lh: lh, sx: sx, chars: chars, shadow: parseShadow(cs.textShadow),
       capH: heightOf(size, 'H'),
       // third guide: top of the small capitals, or else the lowercase height
       midH: smallest < size ? heightOf(smallest, 'H') + smallTop : lower ? heightOf(size, 'x') : 0
@@ -132,8 +136,11 @@
   }
 
   function makePixels(M, layer, dpr) {
-    var dev = Math.max(3, Math.round(M.size / 22 * dpr));   // pixel pitch in device pixels
-    var cell = dev / dpr;                                    // the same in CSS pixels
+    var sx = M.sx;
+    var dev = Math.max(3, Math.round(M.size / 22 * dpr));   // pixel pitch on screen, in device pixels
+    // The same pitch inside the heading. Across, it is divided by the stretch,
+    // so the pixels still come out square and sharp on screen.
+    var cellX = dev / (dpr * sx), cellY = dev / dpr;
     var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     M.chars.forEach(function (c) {
       minX = Math.min(minX, c.x);
@@ -143,9 +150,9 @@
     });
     minX -= 0.15 * M.size;
     maxX += 0.15 * M.size;
-    var ox = Math.floor((M.box.left + minX) * dpr) / dpr - M.box.left;
+    var ox = (Math.floor((M.box.left + minX * sx) * dpr) / dpr - M.box.left) / sx;
     var oy = Math.floor((M.box.top + minY) * dpr) / dpr - M.box.top;
-    var cols = Math.ceil((maxX - ox) / cell), rows = Math.ceil((maxY - oy) / cell);
+    var cols = Math.ceil((maxX - ox) / cellX), rows = Math.ceil((maxY - oy) / cellY);
     var W = cols * dev, H = rows * dev;
 
     // Letter shapes at device resolution, to decide which pixels each letter covers
@@ -153,7 +160,7 @@
     mask.width = W;
     mask.height = H;
     var mx = mask.getContext('2d');
-    mx.setTransform(dpr, 0, 0, dpr, -ox * dpr, -oy * dpr);
+    mx.setTransform(dpr * sx, 0, 0, dpr, -ox * dpr * sx, -oy * dpr);
     mx.textBaseline = 'alphabetic';
     mx.lineJoin = 'miter';
     M.chars.forEach(function (c) {
@@ -172,7 +179,7 @@
           for (var xx = gx * dev; xx < gx * dev + dev; xx++) sum += data[(row + xx) * 4 + 3];
         }
         if (sum < need) continue;
-        var cx = ox + (gx + 0.5) * cell, li = 0, best = Infinity;
+        var cx = ox + (gx + 0.5) * cellX, li = 0, best = Infinity;
         for (var q = 0; q < M.chars.length; q++) {
           var d = Math.abs(cx - (M.chars[q].x + M.chars[q].w / 2));
           if (d < best) { best = d; li = q; }
@@ -189,7 +196,7 @@
     cv.height = H;
     cv.style.left = ox + 'px';
     cv.style.top = oy + 'px';
-    cv.style.width = W / dpr + 'px';
+    cv.style.width = W / (dpr * sx) + 'px';
     cv.style.height = H / dpr + 'px';
     layer.appendChild(cv);
     var g = cv.getContext('2d');
@@ -283,6 +290,7 @@
       if (t0 < 0) t0 = now;
       var t = now - t0;
       if (t >= total) {
+        // The copy now looks exactly like the heading, so swap them in one frame.
         el.removeChild(layer);
         el.classList.remove('intro-hide');
         return;

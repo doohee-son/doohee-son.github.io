@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <!-- style.css를 고칠 때마다 아래 v= 숫자를 하나씩 올려야 브라우저가 새 디자인을 바로 받아와 -->
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 <!-- 제목 등장 효과(title.js)가 시작될 때까지 제목을 잠깐 숨겨 둬. 2초 안에 시작하지 않으면 그냥 보여줘. -->
 <script>
 (function (d) {
@@ -125,12 +125,13 @@
 
 <script>
 /* A 64 x 64 SPAD array that keeps counting photons: the initials DHS build up in
-   MIT red, the detections are removed in reverse order, then SINGLE PHOTON builds
-   up in Yonsei blue and is removed the same way, and the cycle repeats.
+   MIT red, then SINGLE PHOTON in Yonsei blue, and the cycle repeats.
    While a word builds up, photons arrive slowly at first, fastest in the middle and
    slowly again at the end, and every pixel eases toward its new colour, so the word
-   settles in gently. While it is removed, detections leave at a steady pace and each
-   one gives a short flash. Fresh detections flash in the other site colour. */
+   settles in gently. When a word is removed, its detections leave in reverse order
+   at a steady pace, each with a short flash, and the next word starts building a
+   moment later, so one word dissolves while the next one forms.
+   Fresh detections flash in the other site colour. */
 (function () {
   var canvas = document.getElementById('array');
   if (!canvas || !canvas.getContext) return;
@@ -140,7 +141,7 @@
   var BUILD = 3200;            // ms, photons pile up until the word appears
   var HOLD = 1800;             // ms, the word stays
   var REWIND = 2000;           // ms, detections are removed in reverse order
-  var REST = 600;              // ms, empty array before the next word
+  var NEXT = 1800;             // ms after a word starts leaving that the next word starts building (a short pause after it fades)
   var TOTAL_STEPS = 150;       // photon batches during BUILD
   var TRIALS_PER_STEP = 240;   // photon arrivals per batch, about 9 counts per letter pixel
   var DARK = 0.02;             // relative dark count probability
@@ -157,14 +158,22 @@
   ];
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var counts = new Uint16Array(N * N);   // detections per pixel
-  var shown = new Float32Array(N * N);   // colour level on screen, easing toward the counts
-  var flash = new Float32Array(N * N);   // flash of a fresh detection
   var LEVEL = new Float32Array(256);     // colour level for each count: rises, then levels off
   for (var c = 0; c < LEVEL.length; c++) LEVEL[c] = 1 - Math.exp(-c / K);
 
-  var events = [], rand, masks, word = 0, cycle = 0, phase = 'build', phaseStart = 0;
-  var stepsDone = 0, toRemove = 0, removed = 0, size = 0, scale = 1;
+  // Two slots, so that one word can leave while the next one builds up.
+  // phase: idle, build, hold, rewind (leaving), gone (all its detections removed)
+  function makeSlot() {
+    return {
+      word: 0, phase: 'idle', start: 0, rand: null, events: [],
+      steps: 0, toRemove: 0, removed: 0, nextStarted: false,
+      counts: new Uint16Array(N * N),   // detections per pixel
+      shown: new Float32Array(N * N),   // colour level on screen, easing toward the counts
+      flash: new Float32Array(N * N)    // flash of a fresh detection
+    };
+  }
+  var slots = [makeSlot(), makeSlot()];
+  var masks, cycle = 0, size = 0, scale = 1;
   var raf = 0, last = 0, pausedAt = 0, onScreen = true;
 
   function mulberry32(a) {
@@ -227,54 +236,63 @@
     return out;
   }
 
-  function startWord(now) {
-    counts.fill(0);
-    events.length = 0;
-    rand = mulberry32(5 + cycle * 101);
-    stepsDone = 0; removed = 0;
-    phase = 'build';
-    phaseStart = now;
+  function startWord(s, word, now) {
+    s.counts.fill(0);
+    s.events.length = 0;
+    s.word = word;
+    s.rand = mulberry32(5 + cycle * 101);
+    cycle++;
+    s.steps = 0;
+    s.removed = 0;
+    s.nextStarted = false;
+    s.phase = 'build';
+    s.start = now;
   }
 
-  function step(weights) {
+  function step(s) {
+    var weights = masks[s.word];
     for (var k = 0; k < TRIALS_PER_STEP; k++) {
-      var i = (rand() * N * N) | 0;
-      if (rand() < weights[i]) { counts[i] += 1; flash[i] = 1; events.push(i); }
+      var i = (s.rand() * N * N) | 0;
+      if (s.rand() < weights[i]) { s.counts[i] += 1; s.flash[i] = 1; s.events.push(i); }
     }
-    stepsDone++;
+    s.steps++;
   }
 
   // Occasional stray detections so the array never looks frozen. n may be fractional.
-  function sparkle(n, strength) {
+  function sparkle(s, n, strength) {
     var k = Math.floor(n) + (Math.random() < n - Math.floor(n) ? 1 : 0);
     while (k-- > 0) {
       var i = (Math.random() * N * N) | 0;
-      if (flash[i] < strength) flash[i] = strength;
+      if (s.flash[i] < strength) s.flash[i] = strength;
     }
   }
 
   function update(now, dt) {
-    var t = now - phaseStart;
-    if (phase === 'build') {
-      var due = Math.round(TOTAL_STEPS * ease(t / BUILD));
-      while (stepsDone < due) step(masks[word]);
-      if (t >= BUILD) { phase = 'hold'; phaseStart = now; }
-    } else if (phase === 'hold') {
-      sparkle(dt * 0.08, 0.45);
-      if (t >= HOLD) { phase = 'rewind'; phaseStart = now; toRemove = events.length; removed = 0; }
-    } else if (phase === 'rewind') {
-      // Detections leave at a steady pace, each with a short flash.
-      var target = Math.min(toRemove, Math.floor(t / REWIND * toRemove));
-      while (removed < target) {
-        var i = events.pop();
-        counts[i] -= 1;
-        if (flash[i] < 0.57) flash[i] = 0.57;
-        removed++;
+    for (var j = 0; j < 2; j++) {
+      var s = slots[j], t = now - s.start;
+      if (s.phase === 'build') {
+        var due = Math.round(TOTAL_STEPS * ease(t / BUILD));
+        while (s.steps < due) step(s);
+        if (t >= BUILD) { s.phase = 'hold'; s.start = now; }
+      } else if (s.phase === 'hold') {
+        sparkle(s, dt * 0.08, 0.45);
+        if (t >= HOLD) { s.phase = 'rewind'; s.start = now; s.toRemove = s.events.length; s.removed = 0; }
+      } else if (s.phase === 'rewind') {
+        // Detections leave at a steady pace, each with a short flash.
+        var target = Math.min(s.toRemove, Math.floor(t / REWIND * s.toRemove));
+        while (s.removed < target) {
+          var i = s.events.pop();
+          s.counts[i] -= 1;
+          if (s.flash[i] < 0.57) s.flash[i] = 0.57;
+          s.removed++;
+        }
+        // A moment after this word starts leaving, the next word starts building in the other slot.
+        if (!s.nextStarted && t >= NEXT) {
+          s.nextStarted = true;
+          startWord(slots[1 - j], (s.word + 1) % WORDS.length, now);
+        }
+        if (s.removed >= s.toRemove && s.nextStarted) s.phase = 'gone';
       }
-      if (removed >= toRemove) { phase = 'rest'; phaseStart = now; }
-    } else {
-      sparkle(dt * 0.06, 0.5);
-      if (t >= REST) { word = (word + 1) % WORDS.length; cycle++; startWord(now); }
     }
   }
 
@@ -292,27 +310,44 @@
 
   // dt is the time since the last frame in ms. A negative dt jumps straight to the target colours.
   // Colours ease in while a word builds up and change at once while it is removed.
+  // Where the leaving word and the next word overlap, their colours blend by strength.
   function draw(dt) {
-    var crisp = dt < 0 || phase === 'rewind' || phase === 'rest';
-    var follow = crisp ? 1 : 1 - Math.pow(1 - FADE, dt / 16.7);
     var keep = Math.pow(GLOW, Math.max(0, dt) / 16.7);
-    var ink = WORDS[word].ink, spark = WORDS[word].spark;
+    var ease60 = 1 - Math.pow(1 - FADE, Math.max(0, dt) / 16.7);
+    var A = slots[0], B = slots[1];
+    var fA = dt < 0 || A.phase === 'rewind' || A.phase === 'gone' ? 1 : ease60;
+    var fB = dt < 0 || B.phase === 'rewind' || B.phase === 'gone' ? 1 : ease60;
+    var inkA = WORDS[A.word].ink, sparkA = WORDS[A.word].spark;
+    var inkB = WORDS[B.word].ink, sparkB = WORDS[B.word].spark;
     var pitch = size / N, cell = pitch * 0.8;
     ctx.clearRect(0, 0, size, size);
     for (var y = 0; y < N; y++) {
       for (var x = 0; x < N; x++) {
         var i = y * N + x;
-        shown[i] += (LEVEL[counts[i] < 255 ? counts[i] : 255] - shown[i]) * follow;
-        var a = 0.95 * shown[i];
-        var r = GREY[0] + (ink[0] - GREY[0]) * a;
-        var g = GREY[1] + (ink[1] - GREY[1]) * a;
-        var b = GREY[2] + (ink[2] - GREY[2]) * a;
-        if (flash[i] > 0.02) {
-          var m = FLASH_MIX * flash[i];
-          r += (spark[0] - r) * m; g += (spark[1] - g) * m; b += (spark[2] - b) * m;
-          flash[i] *= keep;
+        A.shown[i] += (LEVEL[A.counts[i] < 255 ? A.counts[i] : 255] - A.shown[i]) * fA;
+        B.shown[i] += (LEVEL[B.counts[i] < 255 ? B.counts[i] : 255] - B.shown[i]) * fB;
+        var a = 0.95 * A.shown[i], bb = 0.95 * B.shown[i], tot = a + bb;
+        var r = GREY[0], g = GREY[1], b = GREY[2];
+        if (tot > 0.0005) {
+          var wa = a / tot, wb = bb / tot, k = tot < 1 ? tot : 1;
+          r += (inkA[0] * wa + inkB[0] * wb - GREY[0]) * k;
+          g += (inkA[1] * wa + inkB[1] * wb - GREY[1]) * k;
+          b += (inkA[2] * wa + inkB[2] * wb - GREY[2]) * k;
+        }
+        var m;
+        if (A.flash[i] > 0.02) {
+          m = FLASH_MIX * A.flash[i];
+          r += (sparkA[0] - r) * m; g += (sparkA[1] - g) * m; b += (sparkA[2] - b) * m;
+          A.flash[i] *= keep;
         } else {
-          flash[i] = 0;
+          A.flash[i] = 0;
+        }
+        if (B.flash[i] > 0.02) {
+          m = FLASH_MIX * B.flash[i];
+          r += (sparkB[0] - r) * m; g += (sparkB[1] - g) * m; b += (sparkB[2] - b) * m;
+          B.flash[i] *= keep;
+        } else {
+          B.flash[i] = 0;
         }
         ctx.fillStyle = 'rgb(' + Math.round(r) + ',' + Math.round(g) + ',' + Math.round(b) + ')';
         var x0 = snap(x * pitch), y0 = snap(y * pitch);
@@ -332,7 +367,11 @@
 
   function play() {
     if (raf || !onScreen || document.hidden) return;
-    if (pausedAt) { phaseStart += performance.now() - pausedAt; pausedAt = 0; }
+    if (pausedAt) {
+      var away = performance.now() - pausedAt;
+      slots.forEach(function (s) { s.start += away; });
+      pausedAt = 0;
+    }
     last = 0;
     raf = requestAnimationFrame(loop);
   }
@@ -348,15 +387,15 @@
   resize();
 
   if (reduceMotion) {
-    startWord(0);
-    while (stepsDone < TOTAL_STEPS) step(masks[0]);
-    flash.fill(0);
+    startWord(slots[0], 0, 0);
+    while (slots[0].steps < TOTAL_STEPS) step(slots[0]);
+    slots[0].flash.fill(0);
     draw(-1);
     window.addEventListener('resize', function () { resize(); draw(0); });
     return;
   }
 
-  startWord(performance.now());
+  startWord(slots[0], 0, performance.now());
   play();
 
   window.addEventListener('resize', function () { resize(); draw(0); });
@@ -369,7 +408,7 @@
   }
 })();
 </script>
-<script src="title.js?v=2" defer></script>
+<script src="title.js?v=3" defer></script>
 <script src="bg.js?v=2" defer></script>
 </body>
 </html>
