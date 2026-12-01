@@ -8,7 +8,7 @@
   --rule: #ddd;
   --bg: #fff;
   --pixel: #ebebeb;
-  --display: "Cormorant Garamond", Garamond, Georgia, serif;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;   /* headings */
   --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -77,8 +77,9 @@ p { margin: 0 0 1rem; }
 }
 .brand, .brand:hover {
   font-family: var(--display);
-  font-size: 1.6rem;
+  font-size: 1.3rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1;
   color: var(--yonsei);
   text-decoration: none;
@@ -102,9 +103,10 @@ main.container { padding-top: 3.5rem; padding-bottom: 5rem; }
 /* Headings */
 .name {
   font-family: var(--display);
-  font-size: 3.9rem;
+  font-size: 3.3rem;
   font-weight: 700;
-  line-height: 1;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
   color: var(--yonsei);
   margin: 0 0 0.75rem;
 }
@@ -115,17 +117,19 @@ main.container { padding-top: 3.5rem; padding-bottom: 5rem; }
 }
 .page-title {
   font-family: var(--display);
-  font-size: 3.25rem;
-  font-weight: 600;
+  font-size: 2.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.05;
   color: var(--yonsei);
   margin: 0 0 2rem;
 }
 h2 {
   font-family: var(--display);
-  font-size: 1.9rem;
+  font-size: 1.55rem;
   font-weight: 700;
-  line-height: 1.15;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
   color: var(--mit);
   margin: 3.5rem 0 1rem;
 }
@@ -154,36 +158,56 @@ h2 {
 
 .surname { color: var(--mit); }
 
+/* Name in small capitals, as on the CV: the lowercase letters are drawn as
+   capitals at 0.8 of the full height. Their strokes are set halfway between
+   plain shrunken capitals and the full capitals. Space Grotesk has no weight
+   above 700, so the small capitals are set a little smaller (0.777) and given an
+   outline in their own colour (0.021em), which thickens the strokes while the
+   height stays at 0.8. The extra letter spacing keeps the gaps between small
+   capitals as they were, and the left margin opens the gap after each full
+   capital (D, H, S), whose own spacing is tighter. */
+.name .sc, .brand .sc {
+  font-size: 0.777em;
+  letter-spacing: 0.055em;
+  margin-left: 0.08em;
+  text-transform: uppercase;
+  -webkit-text-stroke-width: 0.021em;
+}
+
 /* Name: soft shadow on every page */
 .name { text-shadow: 0 1px 1px rgba(0, 0, 0, 0.10), 0 6px 14px rgba(0, 0, 0, 0.16); }
 .brand, .brand:hover { text-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 3px 8px rgba(0, 0, 0, 0.12); }
 
-/* About page name: a band of light sweeps across it once when the page opens */
-.name.shine { position: relative; display: inline-block; }
-.name.shine::after {
-  content: attr(data-text);
-  content: attr(data-text) / "";
+/* Title entrance (title.js): the big heading on each page is drafted with guide
+   lines and outlines, filled in by fine SPAD-like pixels, then shown as itself.
+   The real heading stays hidden underneath until the drawing is finished. */
+.name, .page-title { position: relative; }
+html.intro .name, html.intro .page-title, .intro-hide { visibility: hidden; }
+.intro-layer {
   position: absolute;
   left: 0;
   top: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%);
-  background-size: 250% 100%;
-  background-position: 130% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: none;
+  width: 100%;
+  height: 100%;
+  visibility: visible;
   pointer-events: none;
-  animation: sweep 1.6s ease-in-out 0.5s 1 forwards;
+  -webkit-user-select: none;
+  user-select: none;
+  text-shadow: none;
 }
-@keyframes sweep { from { background-position: 130% 0; } to { background-position: -30% 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .name.shine::after { display: none; }
+.intro-ch { position: absolute; display: block; white-space: pre; letter-spacing: 0; }
+.intro-pixels { position: absolute; display: block; }
+.intro-guide {
+  position: absolute;
+  height: 1px;
+  background: rgba(0, 51, 119, 0.3);
+  transform-origin: left center;
+  transform: scaleX(0);
 }
+.intro-guide.cap { background: repeating-linear-gradient(90deg, rgba(0, 51, 119, 0.3) 0 6px, transparent 6px 10px); }
+.intro-guide.mid { background: repeating-linear-gradient(90deg, rgba(0, 51, 119, 0.3) 0 2px, transparent 2px 5px); }
 
-/* Contact and profile buttons on the About page: light MIT-red boxes with an icon */
+/* Contact and profile buttons on the About page: light grey boxes with an icon */
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -197,21 +221,22 @@ h2 {
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 0.85rem;
-  border: 1px solid rgba(117, 0, 20, 0.3);
+  border: 1px solid #d4d4d4;
   border-radius: 6px;
-  background: #f8eff0;
-  color: var(--mit);
+  background: #f5f5f5;
+  color: #555;
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.3;
   text-decoration: none;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 3px 8px rgba(117, 0, 20, 0.08);
-  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 3px 8px rgba(0, 0, 0, 0.06);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 .links a:hover {
-  color: var(--mit);
-  background: #f2e0e3;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 6px 14px rgba(117, 0, 20, 0.14);
+  color: var(--ink);
+  background: #ececec;
+  border-color: #c4c4c4;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 6px 14px rgba(0, 0, 0, 0.1);
   transform: translateY(-1px);
 }
 .links svg {
@@ -391,10 +416,10 @@ figure.photo { margin: 0; }
   .site-nav .container { flex-direction: column; align-items: flex-start; gap: 0.3rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }
   .nav-links { margin: 0; gap: 0.25rem 1.25rem; }
   main.container { padding-top: 2.25rem; }
-  .name { font-size: 3.2rem; }
-  .page-title { font-size: 2.6rem; }
-  h2 { font-size: 1.7rem; }
-  .profile { float: none; width: 100%; max-width: 18.5rem; margin: 0 0 1.75rem; }
+  .name { font-size: 2.75rem; }
+  .page-title { font-size: 2.25rem; }
+  h2 { font-size: 1.4rem; }
+  .profile { float: none; width: 100%; max-width: 18.5rem; margin: 0 auto 1.75rem; }   /* photo and logos centred on phones */
   .news li { grid-template-columns: 1fr; gap: 0; }
   .pub { grid-template-columns: 1fr; gap: 0.35rem; }
   .pub-list.numbered .pub { grid-template-columns: auto 1fr; column-gap: 0.6rem; row-gap: 0.35rem; }
@@ -404,8 +429,9 @@ figure.photo { margin: 0; }
   .photo figcaption { padding: 0.45rem; font-size: 0.75rem; line-height: 1.3; }
   .badge { justify-self: start; }
   .research-intro { grid-template-columns: 1fr; gap: 1.5rem; }
-  .array, .array canvas { width: 12.5rem; }
-  .array canvas { height: 12.5rem; }
+  /* SPAD array animation: as wide as the About photo, centred */
+  .array { justify-self: center; width: 100%; max-width: 18.5rem; margin: 0.25rem 0 0; }
+  .array canvas { width: 100%; height: auto; aspect-ratio: 1 / 1; }
   .tapeouts thead { display: none; }
   .tapeouts tr { display: block; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
   .tapeouts td { display: block; border: 0; padding: 0; }
