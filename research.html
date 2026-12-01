@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <!-- style.css를 고칠 때마다 아래 v= 숫자를 하나씩 올려야 브라우저가 새 디자인을 바로 받아와 -->
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <!-- 제목 등장 효과(title.js)가 시작될 때까지 제목을 잠깐 숨겨 둬. 2초 안에 시작하지 않으면 그냥 보여줘. -->
 <script>
 (function (d) {
@@ -38,13 +38,13 @@
   <h1 class="page-title">Research</h1>
 
   <div class="research-intro">
-    <div>
-      <p>A single-photon avalanche diode (SPAD) turns <strong class="kw">one photon</strong> into a measurable avalanche current, which makes it useful wherever light is scarce and timing matters: ranging, biomedical imaging, quantum optics, and space instruments. I work on CMOS SPADs across the <strong class="kw">whole device cycle</strong>, from TCAD simulation and chip design to electrical and optical characterization and gamma-ray irradiation tests.</p>
-      <p>My current work asks two questions: how junction engineering can make CMOS SPADs <strong class="kw">faster and more efficient</strong>, and how device structure can keep them <strong class="kw">reliable under the ionizing radiation</strong> they would meet in space.</p>
-    </div>
     <div class="array">
       <canvas id="array" width="240" height="240" role="img"
         aria-label="Decorative animation: photon counts on a 64 by 64 SPAD array repeatedly form and erase the initials DHS and the words SINGLE PHOTON."></canvas>
+    </div>
+    <div>
+      <p>A single-photon avalanche diode (SPAD) turns <strong class="kw">one photon</strong> into a measurable avalanche current, which makes it useful wherever light is scarce and timing matters: ranging, biomedical imaging, quantum optics, and space instruments. I work on CMOS SPADs across the <strong class="kw">whole device cycle</strong>, from TCAD simulation and chip design to electrical and optical characterization and gamma-ray irradiation tests.</p>
+      <p>My current work asks two questions: how junction engineering can make CMOS SPADs <strong class="kw">faster and more efficient</strong>, and how device structure can keep them <strong class="kw">reliable under the ionizing radiation</strong> they would meet in space.</p>
     </div>
   </div>
 
@@ -112,7 +112,7 @@
   </section>
 
   <section class="project" aria-labelledby="p2">
-    <h2 id="p2">SPAD performance in standard CMOS</h2>
+    <h2 id="p2">SPAD performance in standard CMOS technologies</h2>
     <p class="period">2022 – present</p>
     <p>For mobile applications, I engineered the junction doping of a front-illuminated CMOS SPAD to <strong class="kw">lower its breakdown voltage</strong>, improving <strong class="kw">timing resolution</strong> while preserving photon detection probability (PDP) and DCR. The work combines TCAD simulation of doping profiles and electric-field distributions with measurements of <span class="nobr">I–V</span>, DCR, PDP, afterpulsing, timing jitter, and light emission, and builds on earlier back-end-of-line design studies of output contacts and metal layers.</p>
     <p class="credit">A journal manuscript with EPFL and GLOBALFOUNDRIES Singapore is in submission to <i>Optics Express</i>.</p>
@@ -150,7 +150,7 @@
   var GLOW = 0.8;              // share of a detection flash left after each 60 Hz frame
   var FLASH_MIX = 0.75;        // how strongly a brand-new detection shows the flash colour
   // Site colours. Lighter shades come from mixing them with the grey pixel.
-  var GREY = [235, 235, 235], BLUE = [0, 51, 119], RED = [117, 0, 20];
+  var GREY = [232, 235, 239], BLUE = [0, 51, 119], RED = [117, 0, 20];   // unlit pixels in a light MIT silver
   // Each word settles into one site colour; its detections flash in the other.
   var WORDS = [
     { lines: ['DHS'], ink: RED, spark: BLUE },
@@ -409,6 +409,6 @@
 })();
 </script>
 <script src="title.js?v=3" defer></script>
-<script src="bg.js?v=2" defer></script>
+<script src="bg.js?v=3" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Background: faint single-photon "detections" that light up and fade on the
    page, like pixels of a SPAD array catching stray photons. Squares in faint
-   MIT red and tall grey diamonds, both in mixed sizes, never overlapping.
-   Turned off for reduced motion. */
+   MIT Red mixed with MIT Bright Red, and tall diamonds in MIT Silver Gray, all in
+   mixed sizes and never overlapping. Turned off for reduced motion. */
 (function () {
   if (!window.requestAnimationFrame || !document.body) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -20,8 +20,10 @@
   var DIAMOND_SHARE = 0.4;                 // share of shapes drawn as diamonds
   var GAP = 8;                             // minimum space between any two shapes, in CSS px
   var TEXT_WIDTH = 928;                    // width of the text column (58rem)
-  var RED = '117,0,20';                    // MIT red, drawn faint
-  var GREY = '102,102,102';                // site grey
+  var RED = '117,0,20';                    // MIT Red, drawn faint
+  var BRIGHT = '255,20,35';                // MIT Bright Red, drawn fainter still
+  var BRIGHT_SHARE = 0.4;                  // share of squares in Bright Red
+  var GREY = '139,149,158';                // MIT Silver Gray
   var w = 0, h = 0, cols = 0, rows = 0, shapes = [], last = 0, pending = 0, raf = 0;
 
   function resize() {
@@ -69,11 +71,16 @@
       var cy = ((Math.random() * rows) | 0) * PITCH + PITCH / 2;
       if (overlaps(cx, cy, sw / 2, sh / 2)) continue;
       var life = 6000 + Math.random() * 4000;   // each shape glows for 6 to 10 s
+      // Silver Gray is lighter than the old grey, so the diamonds get a little more
+      // opacity to stay as visible as before. Bright Red is much louder than MIT Red,
+      // so its squares get less.
+      var bright = !diamond && Math.random() < BRIGHT_SHARE;
       var peak = diamond
-        ? (0.3 + Math.random() * 0.15)
-        : (0.24 + Math.random() * 0.2) * (sw > 24 ? 0.85 : 1);
+        ? (0.42 + Math.random() * 0.21)
+        : (0.24 + Math.random() * 0.2) * (sw > 24 ? 0.85 : 1) * (bright ? 0.55 : 1);
       shapes.push({
         cx: cx, cy: cy, hx: sw / 2, hy: sh / 2, diamond: diamond,
+        color: diamond ? GREY : bright ? BRIGHT : RED,
         life: life, born: now - (age || 0) * life,
         peak: peak * strengthAt(cx)
       });
@@ -103,7 +110,7 @@
       var s = shapes[i], age = (now - s.born) / s.life;
       if (age >= 1) { shapes.splice(i, 1); continue; }
       var a = Math.sin(Math.PI * age);   // slow fade in, then slow fade out
-      ctx.fillStyle = 'rgba(' + (s.diamond ? GREY : RED) + ',' + (s.peak * a).toFixed(3) + ')';
+      ctx.fillStyle = 'rgba(' + s.color + ',' + (s.peak * a).toFixed(3) + ')';
       if (s.diamond) drawDiamond(s);
       else ctx.fillRect(s.cx - s.hx, s.cy - s.hy, s.hx * 2, s.hy * 2);
     }
