@@ -64,18 +64,40 @@
     <p>I study how <strong class="kw">gamma-ray total ionizing dose (TID)</strong> degrades CMOS SPADs and which device structures resist it. Using Sentaurus TCAD models of oxide-trapped charge and interface traps, I showed that a <strong class="kw">silicide layer</strong> over the Si/SiO₂ interface suppresses TID-induced interface-trap generation in back-illuminated SPADs.</p>
     <p>For on-site gamma-ray irradiation tests at KAERI Jeongeup, I built a <strong class="kw">portable multi-channel setup</strong> with custom readout PCBs and selective shielding that monitors the dark count rate (DCR) in real time. SPADs with a <strong class="kw">physical guard ring and a pinning layer</strong> showed a <strong class="kw">far smaller DCR increase</strong> than conventional SPADs. Four SPAD variants based on these results are now integrated into a <strong class="kw">64&nbsp;×&nbsp;64 SPAD array chip</strong> for array-level tests.</p>
     <!-- 사진 7장: 첫 줄 1~4, 둘째 줄 5~7. --r 값은 사진의 가로/세로 비율이야.
-         둘째 줄 5~7은 정사각형 사진을 두 줄 높이가 같아지도록 위아래만 살짝 잘라서 보여줘. -->
+         둘째 줄 5~7은 정사각형 사진을 두 줄 높이가 같아지도록 위아래만 살짝 잘라서 보여줘.
+         사진 위에 마우스를 올리면 figcaption 안의 설명이 나와. 설명을 바꾸려면 figcaption 안의 글만 고치면 돼. -->
     <div class="photos" role="group" aria-label="Photos of the on-site irradiation test setup">
       <div class="photo-row">
-        <div class="photo" style="--r: 0.75"><img src="radiation_1.jpg" alt="Oscilloscope and DC power supplies used to bias the SPADs and monitor their output pulses" width="630" height="840" loading="lazy" decoding="async"></div>
-        <div class="photo" style="--r: 1.3333"><img src="radiation_2.jpg" alt="Laptops and USB data-acquisition units logging counts from each channel" width="1120" height="840" loading="lazy" decoding="async"></div>
-        <div class="photo" style="--r: 1"><img src="radiation_3.jpg" alt="Hand-built breadboard readout with labeled SPAD anode, cathode, and oscilloscope connections" width="840" height="840" loading="lazy" decoding="async"></div>
-        <div class="photo" style="--r: 1"><img src="radiation_4.jpg" alt="Custom readout PCB for the low-dose gamma-ray tests, with labeled coaxial outputs" width="840" height="840" loading="lazy" decoding="async"></div>
+        <figure class="photo" style="--r: 0.75" tabindex="0">
+          <img src="radiation_1.jpg" alt="Oscilloscope and DC power supplies used to bias the SPADs and monitor their output pulses" width="630" height="840" loading="lazy" decoding="async">
+          <figcaption><span>Initial setup for <span class="nobr">real-time</span> pulse counting</span></figcaption>
+        </figure>
+        <figure class="photo" style="--r: 1.3333" tabindex="0">
+          <img src="radiation_2.jpg" alt="Laptops and USB data-acquisition units logging counts from each channel" width="1120" height="840" loading="lazy" decoding="async">
+          <figcaption><span>Optimized portable setup for <span class="nobr">real-time</span> pulse counting</span></figcaption>
+        </figure>
+        <figure class="photo" style="--r: 1" tabindex="0">
+          <img src="radiation_3.jpg" alt="Hand-built breadboard readout with labeled SPAD anode, cathode, and oscilloscope connections" width="840" height="840" loading="lazy" decoding="async">
+          <figcaption><span>Breadboard prototype of the voltage-control and output-readout PCB</span></figcaption>
+        </figure>
+        <figure class="photo" style="--r: 1" tabindex="0">
+          <img src="radiation_4.jpg" alt="Custom readout PCB for the low-dose gamma-ray tests, with labeled coaxial outputs" width="840" height="840" loading="lazy" decoding="async">
+          <figcaption><span>Stacked readout PCBs, six channels per board, inside the shielding box</span></figcaption>
+        </figure>
       </div>
       <div class="photo-row">
-        <div class="photo" style="--r: 1.374; --y: 55%"><img src="radiation_5.jpg" alt="Inside the light-tight test box: chip sockets, readout boards, and labeled coaxial cables" width="840" height="840" loading="lazy" decoding="async"></div>
-        <div class="photo" style="--r: 1.374; --y: 45%"><img src="radiation_6.jpg" alt="The light-tight test box on a stand in the gamma-ray irradiation room" width="840" height="840" loading="lazy" decoding="async"></div>
-        <div class="photo" style="--r: 1.374; --y: 55%"><img src="radiation_7.jpg" alt="Lead blocks arranged along laser alignment lines in the irradiation room" width="840" height="840" loading="lazy" decoding="async"></div>
+        <figure class="photo" style="--r: 1.374; --y: 55%" tabindex="0">
+          <img src="radiation_5.jpg" alt="Inside the light-tight test box: chip sockets, readout boards, and labeled coaxial cables" width="840" height="840" loading="lazy" decoding="async">
+          <figcaption><span>Aluminum dark-box enclosure of the portable DCR measurement setup</span></figcaption>
+        </figure>
+        <figure class="photo" style="--r: 1.374; --y: 45%" tabindex="0">
+          <img src="radiation_6.jpg" alt="The light-tight test box on a stand in the gamma-ray irradiation room" width="840" height="840" loading="lazy" decoding="async">
+          <figcaption><span>Co-60 gamma-ray irradiation setup with 20&nbsp;m cables</span></figcaption>
+        </figure>
+        <figure class="photo" style="--r: 1.374; --y: 55%" tabindex="0">
+          <img src="radiation_7.jpg" alt="Lead blocks arranged along laser alignment lines in the irradiation room" width="840" height="840" loading="lazy" decoding="async">
+          <figcaption><span>Gamma-ray irradiation test of the 64&nbsp;×&nbsp;64 SPAD array</span></figcaption>
+        </figure>
       </div>
     </div>
     <p class="credit">The on-site irradiation tests were conducted in collaboration with Dr. Minwook Seong (Korea Atomic Energy Research Institute, Jeongeup) and Dr. Inyong Kwon (Yonsei University). The 64&nbsp;×&nbsp;64 SPAD array chip, including its readout circuitry, was implemented in collaboration with Prof. Byungchoul Park (Myongji University).</p>
