@@ -29,7 +29,7 @@
       <li><a href="index.html">About</a></li>
       <li><a href="research.html" aria-current="page">Research</a></li>
       <li><a href="publications.html">Publications</a></li>
-      <li><a href="CV_DooHee_Son.pdf">CV</a></li>
+      <li><a href="CV_DooHee_Son.pdf" data-goatcounter-click="CV">CV</a></li>
     </ul>
   </div>
 </nav>
@@ -40,7 +40,7 @@
   <div class="research-intro">
     <div class="array">
       <canvas id="array" width="240" height="240" role="img"
-        aria-label="Decorative animation: photon counts on a 64 by 64 SPAD array repeatedly form and erase the initials DHS and the words SINGLE PHOTON."></canvas>
+        aria-label="Decorative animation: photon counts on a 64 by 64 SPAD array repeatedly form and erase the words SINGLE PHOTON and the initials DHS."></canvas>
     </div>
     <div>
       <p>A single-photon avalanche diode (SPAD) turns <strong class="kw">one photon</strong> into a measurable avalanche current, which makes it useful wherever light is scarce and timing matters: ranging, biomedical imaging, quantum optics, and space instruments. I work on CMOS SPADs across the <strong class="kw">whole device cycle</strong>, from TCAD simulation and chip design to electrical and optical characterization and gamma-ray irradiation tests.</p>
@@ -124,8 +124,8 @@
 </footer>
 
 <script>
-/* A 64 x 64 SPAD array that keeps counting photons: the initials DHS build up in
-   MIT red, then SINGLE PHOTON in Yonsei blue, and the cycle repeats.
+/* A 64 x 64 SPAD array that keeps counting photons: SINGLE PHOTON builds up in
+   Yonsei blue, then the initials DHS in MIT red, and the cycle repeats.
    While a word builds up, photons arrive slowly at first, fastest in the middle and
    slowly again at the end, and every pixel eases toward its new colour, so the word
    settles in gently. When a word is removed, its detections leave in reverse order
@@ -153,8 +153,8 @@
   var GREY = [232, 235, 239], BLUE = [0, 51, 119], RED = [117, 0, 20];   // unlit pixels in a light MIT silver
   // Each word settles into one site colour; its detections flash in the other.
   var WORDS = [
-    { lines: ['DHS'], ink: RED, spark: BLUE },
-    { lines: ['SINGLE', 'PHOTON'], ink: BLUE, spark: RED }
+    { lines: ['SINGLE', 'PHOTON'], ink: BLUE, spark: RED },
+    { lines: ['DHS'], ink: RED, spark: BLUE }
   ];
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -410,5 +410,8 @@
 </script>
 <script src="title.js?v=3" defer></script>
 <script src="bg.js?v=3" defer></script>
+<!-- 방문자 집계(GoatCounter). 대시보드: https://ds77s.goatcounter.com
+     CV 링크를 누른 횟수는 대시보드에 "CV"라는 이름으로 따로 잡혀. -->
+<script data-goatcounter="https://ds77s.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
