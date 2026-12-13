@@ -336,6 +336,20 @@ html.intro .name, html.intro .page-title, .intro-hide { visibility: hidden; }
 .project .period { color: var(--gray); margin: 0 0 1rem; }
 .project .credit { color: var(--gray); font-size: 0.95rem; }
 
+/* Award line under a project period or a publication, with a small medal icon */
+.award {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--mit);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.award svg { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.project .period + .award { margin: -0.6rem 0 1.1rem; }
+.pub .award { margin-top: 0.2rem; }
+
 /* Photo rows on the Research page. Each photo's width follows its --r
    (width / height), so every photo in a row ends up the same height. */
 .photos { --gap: 0.5rem; margin: 1.75rem 0 1.5rem; }
