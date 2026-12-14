@@ -130,8 +130,8 @@
 
 <script>
 /* A 64 x 64 SPAD array that keeps counting photons: SINGLE PHOTON builds up in
-   Yonsei blue, then the initials DHS in MIT red, then RAD-HARD in MIT bright red,
-   and the cycle repeats.
+   Yonsei blue, then the initials DHS in MIT red, then RAD-HARD in MIT bright red with
+   slightly deeper red edges, and the cycle repeats.
    While a word builds up, photons arrive slowly at first, fastest in the middle and
    slowly again at the end, and every pixel eases toward its new colour, so the word
    settles in gently. When a word is removed, its detections leave in reverse order
@@ -144,10 +144,10 @@
   var ctx = canvas.getContext('2d');
 
   var N = 64;                  // 64 x 64 pixels
-  var BUILD = 3200;            // ms, photons pile up until the word appears
-  var HOLD = 1800;             // ms, the word stays
-  var REWIND = 2000;           // ms, detections are removed in reverse order
-  var NEXT = 1800;             // ms after a word starts leaving that the next word starts building (a short pause after it fades)
+  var BUILD = 2400;            // ms, photons pile up until the word appears
+  var HOLD = 1400;             // ms, the word stays
+  var REWIND = 1500;           // ms, detections are removed in reverse order
+  var NEXT = 1350;             // ms after a word starts leaving that the next word starts building, just before it is gone
   var TOTAL_STEPS = 150;       // photon batches during BUILD
   var TRIALS_PER_STEP = 240;   // photon arrivals per batch, about 9 counts per letter pixel
   var DARK = 0.02;             // relative dark count probability
@@ -170,11 +170,16 @@
     dhs: 'M120.1 385.1L120.1 370.2L142.7 370C165.1 369.8 165.2 369.7 166.3 368.7C167.9 367.1 169 364.9 169.6 361.9C170.2 359.3 170.2 357.6 170.2 320.2C170.2 317.3 170.2 314.6 170.2 312.1C170.2 283.8 170.2 280.5 169.1 277.6C168.8 276.9 168.5 276.2 168.1 275.3C167.6 274.1 167.4 273.2 166.9 272.5C165.1 270 159.8 270 126.2 270C124.5 270 122.9 270 121.1 270L50.2 270L35.1 255L20 240L108.1 240.1C172.4 240.2 170.6 240.2 180.5 241.8C192.3 243.8 200.9 247.1 207.4 252.4C213.7 257.5 217.8 264.3 219.3 275.1C220 283.5 220 360.4 219.3 366.2C217.1 378.4 211.9 385.7 202.5 391.1C195.1 395.3 186.8 397.7 174.1 399.3C170.5 399.7 166 399.8 144.9 399.9L120 400ZM360 340L319.8 340L309.9 325.3C304.4 317.3 300 310.5 300 310.3C300 310.1 310.2 310 330 310L360 310L360.1 269.9L360.2 240.2L385.1 240.1L410 240L410 400L360 400ZM480.3 339.6C454.7 337.5 439.3 329.8 433.1 316C430.5 310.1 430 306.9 430 295.2C430 275.9 430.6 269.2 433.7 262.8C436.9 256.2 443.7 250.3 452.4 246.5C458.5 243.8 467.1 241.9 477.3 240.8C481.4 240.3 488.1 240.2 545.9 240.1L570 240.1L570 240L620 240L610 250L590 270L548.9 270C546.7 270 544.6 270 542.5 270C491.8 270 485.7 270 483.6 272.9C483.2 273.5 482.9 274.2 482.4 275.1C480.3 279.4 480 282.1 480 295C480 303.5 480.3 305.2 482.1 307.2C482.6 307.8 483.7 308.7 484.5 309.1C485.8 309.8 486.2 309.8 497.9 309.9L510 310L510 340L496.6 340C489.2 339.9 481.9 339.8 480.3 339.6ZM450 370L553.3 370L555.4 368.4C556.9 367.3 557.7 366.3 558.4 364.6C561.4 358.1 560.3 346.9 556.7 343C554.3 340.5 553.8 340.4 541.5 340.1L530 339.9L530.1 325.1L530.2 310.2L543.2 310.2C550.3 310.2 557.9 310.4 560 310.6C587.6 312.8 603 321.5 608.6 337.9C609.7 341.6 609.8 342.2 609.8 355C609.8 367.2 609.7 368.6 608.8 371.8C604.1 386.6 590.4 395.7 568.1 398.7C559 399.9 556.5 400 492.6 400L470 400L470 400L420 400ZM240 240L290 240L290 400L240 400ZM50 290L100 290L100 400L50 400Z',
     radhard: 'M50.5 299.7C50.3 299.2 55.1 279.4 61.2 255.7L72.3 212.5L89.2 212.5L106.1 212.5L106 217L105.8 221.6L129 221.8C154.5 222.2 156.1 221.8 160.5 215C163.1 210.9 164.1 202.6 162.2 199.6C160.1 196.1 154.1 195.6 115.7 195.6L80 195.6L80 190L50 160L130.7 160C171.2 160 175.8 160.2 181.4 162.2C198.3 168.4 203.7 183.1 197.8 207.2C190.8 236.2 173.9 255.6 153.8 257.9C147.7 258.7 144.6 260 144.6 262C144.6 262.5 150.3 271.2 157.3 281.2C164.3 291.2 170.1 299.7 170.1 300C170.1 300.3 160.8 300.6 149.4 300.6C147 300.6 144.8 300.6 142.9 300.7C136.3 300.8 132.6 300.8 129.5 299.4C124.8 297.3 121.7 291.6 111.7 277.3C101.8 263.1 98.7 259.5 96.8 259.8C94.7 260.1 93.7 262.9 89.5 279.1C86.9 289.5 84.3 298.6 83.9 299.3C83 300.8 51.3 301.2 50.5 299.7ZM299.5 479.7C299 478.9 319.1 398.6 321.2 393C321.7 391.5 324.7 391.3 338.3 391.6L354.8 391.9L354.5 397L354.1 402.2L377.2 402.2C390.7 402.2 401.7 401.6 403.8 400.9C410.4 398.5 414.8 383.4 410.3 378.7C408.7 377.1 403.2 376.8 367.6 376.8C360.6 376.8 353.9 376.8 348.1 376.7L330 376.7L330 370L300 340L339.3 340C356.6 338.9 423.3 339.9 428.4 341.6C430.6 342.4 434.9 344.6 438 346.6C452.1 356 452.7 378.1 439.4 406.4C430.5 425.3 416.7 436.5 400.6 438C394.4 438.6 393.6 439 393.6 441.3C393.6 443.3 409.5 467.8 418.2 479.1C419.1 480.3 415 480.6 398.4 480.6L377.4 480.6L362.8 460.1C351.5 444.1 347.7 439.6 345.7 439.6C343.3 439.6 342.7 441.2 338 459.8L332.9 480L316.5 480.3C307.5 480.5 299.8 480.2 299.5 479.7ZM457.6 479.3C457.6 477.1 478.6 395.7 479.7 393.4C480.7 391.5 482.8 391.3 497 391.3C510.5 391.3 513.1 391.6 513.1 393.1C513.1 394.1 510.5 404.9 507.3 417.1C504.2 429.4 501.6 440.3 501.6 441.3C501.6 443.1 503.8 443.3 523.8 443C544.7 442.6 546.5 442.4 551.9 439.6C559.3 435.8 569.2 425.5 572.5 418.2C574.4 413.7 575 410.1 575 402.1C575 392.8 574.7 391.2 571.8 386.7C565.7 377 564.7 376.8 521.8 376.8C512.8 376.8 505.7 376.8 500.3 376.7L490 376.7L490 370L460 340L493 340L529.4 339.7C562.3 339.4 566.5 339.6 574.7 341.7C599.5 348.3 615.2 372.7 611.4 398.8C606.8 429.7 584.9 458.2 554.3 472.8C540.1 479.6 532.3 480.6 492.8 480.6C467.9 480.6 457.6 480.2 457.6 479.3ZM318.2 299.8C318.2 298.3 340 213.5 340.5 212.9C340.8 212.6 348.5 212.6 357.7 212.8L374.5 213.1L368.4 236.6C364 253.9 362.7 260.8 363.5 262.4C364.6 264.5 366.1 264.6 384 264.2L403.3 263.8L412.2 259.2C431.8 249.1 441.8 226.5 433.9 209.7C428 196.8 423.4 195.6 379.2 195.6C368.6 195.6 361.2 195.6 356.1 195.5L350 195.5L350 190L320 160L354 160L354.2 159.4L390.9 159.4C430.8 159.4 437.3 160.2 447.9 166.3C459.9 173.1 469.5 187.3 472.2 202.3C474.4 215.2 470.4 234.1 462.2 249.5C450.5 271.3 426.7 290.8 403.2 297.8C397.4 299.5 389.7 299.9 357.2 300.3C335.7 300.6 318.2 300.3 318.2 299.8ZM25.7 479.1C25.7 478.3 33.7 446.6 43.4 408.8L61.1 340L77.2 339.7C86 339.5 93.6 339.8 94.1 340.3C94.6 340.8 92.4 351.1 89.3 363.3C86.1 375.4 83.5 386.6 83.5 388.3L83.5 391.3L137.8 391.3L139 386.8C139.7 384.3 142.7 372.7 145.7 361.1L151.2 340L167.3 339.7C176.2 339.5 183.8 339.7 184.2 340.3C185 341.2 150.8 476.3 149 479.2C148.5 480.2 143.1 480.6 132.1 480.6C118 480.6 115.9 480.4 115.9 478.6C115.9 477.6 118.5 466.7 121.7 454.4C124.9 442.2 127.5 431.4 127.5 430.4C127.5 429 123 428.7 99.9 428.7L72.4 428.7L66.2 453.1C62.8 466.6 59.5 478.3 58.9 479.1C57.3 481.3 25.7 481.3 25.7 479.1ZM158.8 480.3C158.8 480.1 177.7 448.5 200.7 410L242.7 340L278.5 340L284.4 409.4C287.7 447.6 290.2 479.2 289.9 479.7C289 481.3 257.7 480.8 256.2 479.2C255.4 478.4 254.8 475 254.8 471.6C254.8 470.7 254.8 469.9 254.8 469.2L254.8 469.2C254.8 465.8 254.8 463.7 253.8 462.4C252.1 460 247.2 460 233.8 460.1C232.1 460.1 230.2 460.1 228.2 460.1L203 460.1L197 470.3L191 480.6L174.9 480.6C166 480.6 158.8 480.5 158.8 480.3ZM178.3 299.5C178.6 298.9 197.5 267.1 220.4 228.9L262 159.4L279.7 159.4C289.4 159.4 297.4 159.5 297.4 159.7C298 162.5 309.4 299.7 309 300.1C308.7 300.4 301.1 300.6 292.1 300.6C291.2 300.6 290.3 300.6 289.5 300.6C280.8 300.6 277 300.6 275.4 298.8C274.2 297.4 274.2 294.9 274.2 290.6L274.2 290.6C274.2 290.1 274.2 289.5 274.2 288.9C274.2 278.9 274.1 278.9 248.9 278.9C237.1 278.9 226.3 279.2 225 279.6C223.7 279.9 220.1 284.5 216.8 290.1L211 300L194.4 300.3C184.4 300.5 178.1 300.2 178.3 299.5ZM484.8 246.8C484.8 246.4 490.4 238.6 497.2 229.3L509.6 212.5L545.9 212.5C574.8 212.5 582 212.8 581.1 214C580.5 214.8 574.6 222.7 568.2 231.5L556.4 247.5L520.6 247.5C500.9 247.5 484.8 247.2 484.8 246.8ZM269.5 242.8C270.8 241.9 270.9 238.8 270.3 225.6C269.8 216.7 269 209 268.5 208.5C266.1 206 262.7 209.9 254.8 223.8C250.2 231.9 246.4 239.2 246.4 240C246.4 240.7 247.3 241.9 248.4 242.6C250.9 244.1 267.2 244.2 269.5 242.8ZM251.3 416.9C251.3 413.8 251 405.9 250.5 399.4C249.8 388.2 249.7 387.7 247.2 387.7C245 387.7 242.9 390.5 235.8 402.8C230.9 411.2 227 419 227 420.3C227 422.5 227.9 422.7 239.2 422.7L251.3 422.7Z'
   };
-  // Each word settles into one colour; its detections flash in another.
+  // A mix of two colours: t = 0 gives a, t = 1 gives b.
+  function mix(a, b, t) {
+    return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];
+  }
+  // Each word settles into one colour; its detections flash in another. RAD-HARD stays
+  // MIT bright red, with the edges of its letters a little deeper (some MIT red mixed in).
   var WORDS = [
     { d: TYPE.single, ink: BLUE, spark: RED },
     { d: TYPE.dhs, ink: RED, spark: BLUE },
-    { d: TYPE.radhard, ink: BRIGHT, spark: BLUE }
+    { d: TYPE.radhard, ink: BRIGHT, edge: mix(BRIGHT, RED, 0.3), spark: BLUE }
   ];
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -230,6 +235,30 @@
         var a = sum / (S * S * 255);
         a = a > 0.45 ? 1 : a * 0.4;  // sharpen the letter edges
         out[y * N + x] = DARK + (1 - DARK) * a;
+      }
+    }
+    return out;
+  }
+
+  // One colour per pixel for every word: most words use their single colour.
+  function solidInks(col) {
+    var out = new Uint8Array(N * N * 3);
+    for (var i = 0; i < N * N; i++) { out[i * 3] = col[0]; out[i * 3 + 1] = col[1]; out[i * 3 + 2] = col[2]; }
+    return out;
+  }
+
+  // Pixels along the edges of the letters (a letter pixel next to one outside the letter, or a
+  // partly covered pixel) take the edge colour; the inside of the letters and the stray counts
+  // around them keep the word's colour.
+  function edgeInks(weights, inside, edge) {
+    var out = new Uint8Array(N * N * 3);
+    function on(x, y) { return x >= 0 && x < N && y >= 0 && y < N && weights[y * N + x] > 0.5; }
+    for (var y = 0; y < N; y++) {
+      for (var x = 0; x < N; x++) {
+        var w = weights[y * N + x];
+        var rim = w > 0.5 ? !(on(x - 1, y) && on(x + 1, y) && on(x, y - 1) && on(x, y + 1)) : w > DARK + 0.01;
+        var c = rim ? edge : inside, i = (y * N + x) * 3;
+        out[i] = c[0]; out[i + 1] = c[1]; out[i + 2] = c[2];
       }
     }
     return out;
@@ -316,8 +345,8 @@
     var A = slots[0], B = slots[1];
     var fA = dt < 0 || A.phase === 'rewind' || A.phase === 'gone' ? 1 : ease60;
     var fB = dt < 0 || B.phase === 'rewind' || B.phase === 'gone' ? 1 : ease60;
-    var inkA = WORDS[A.word].ink, sparkA = WORDS[A.word].spark;
-    var inkB = WORDS[B.word].ink, sparkB = WORDS[B.word].spark;
+    var inkA = inks[A.word], sparkA = WORDS[A.word].spark;
+    var inkB = inks[B.word], sparkB = WORDS[B.word].spark;
     var pitch = size / N, cell = pitch * 0.8;
     ctx.clearRect(0, 0, size, size);
     for (var y = 0; y < N; y++) {
@@ -328,10 +357,10 @@
         var a = 0.95 * A.shown[i], bb = 0.95 * B.shown[i], tot = a + bb;
         var r = GREY[0], g = GREY[1], b = GREY[2];
         if (tot > 0.0005) {
-          var wa = a / tot, wb = bb / tot, k = tot < 1 ? tot : 1;
-          r += (inkA[0] * wa + inkB[0] * wb - GREY[0]) * k;
-          g += (inkA[1] * wa + inkB[1] * wb - GREY[1]) * k;
-          b += (inkA[2] * wa + inkB[2] * wb - GREY[2]) * k;
+          var wa = a / tot, wb = bb / tot, k = tot < 1 ? tot : 1, p = i * 3;
+          r += (inkA[p] * wa + inkB[p] * wb - GREY[0]) * k;
+          g += (inkA[p + 1] * wa + inkB[p + 1] * wb - GREY[1]) * k;
+          b += (inkA[p + 2] * wa + inkB[p + 2] * wb - GREY[2]) * k;
         }
         var m;
         if (A.flash[i] > 0.02) {
@@ -382,7 +411,12 @@
     pausedAt = performance.now();
   }
 
-  masks = WORDS.map(function (w) { return buildMask(w.d); });
+  var inks = [];
+  masks = WORDS.map(function (w) {
+    var m = buildMask(w.d);
+    inks.push(w.edge ? edgeInks(m, w.ink, w.edge) : solidInks(w.ink));
+    return m;
+  });
   resize();
 
   if (reduceMotion) {
