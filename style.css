@@ -102,15 +102,16 @@ p { margin: 0 0 1rem; }
 .nav-links a[aria-current="page"] { color: var(--mit); font-weight: 600; }
 /* Small S logo: the first item of the menu, as far from About as the links are from each other */
 .nav-logo a { display: block; }
-/* The logo is a sticker: a wide white edge, a thin Silver Gray outline and a faint glow, like a small
-   neon sign, in MIT Bright Red with about a third of Silver Gray mixed in. The image is drawn larger
+/* The logo is a sticker: a wide white edge, a Silver Gray outline (about 0.6px: a thinner one broke up
+   into uneven dots on screen) and a faint glow, like a small neon sign, in MIT Bright Red with about a
+   third of Silver Gray mixed in. The image is drawn larger
    than its 22px slot (negative margins) so the S itself stays 22px and the header keeps its height.
    1px up: the logo's weight sits low. */
 .nav-logo img {
   display: block;
-  width: 1.7054rem;
-  height: 1.7054rem;
-  margin: -0.1652rem;
+  width: 1.7443rem;
+  height: 1.7443rem;
+  margin: -0.1846rem;
   position: relative;
   top: -1px;
   filter: drop-shadow(0 0 1.5px rgba(214, 65, 78, 0.24)) drop-shadow(0 0 4.5px rgba(214, 65, 78, 0.12));
