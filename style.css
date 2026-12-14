@@ -113,7 +113,7 @@ p { margin: 0 0 1rem; }
   margin: -0.1652rem;
   position: relative;
   top: -1px;
-  filter: drop-shadow(0 0 1.5px rgba(214, 65, 78, 0.38)) drop-shadow(0 0 4.5px rgba(214, 65, 78, 0.2));
+  filter: drop-shadow(0 0 1.5px rgba(214, 65, 78, 0.24)) drop-shadow(0 0 4.5px rgba(214, 65, 78, 0.12));
 }
 
 main.container { padding-top: 3.5rem; padding-bottom: 5rem; }
