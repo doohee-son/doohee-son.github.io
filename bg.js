@@ -24,6 +24,7 @@
   var BRIGHT = '255,20,35';                // MIT Bright Red, drawn fainter still
   var BRIGHT_SHARE = 0.4;                  // share of squares in Bright Red
   var GREY = '139,149,158';                // MIT Silver Gray
+  var LIFE = 3000, LIFE_SPREAD = 2000;     // each shape glows for 3 to 5 s
   var w = 0, h = 0, cols = 0, rows = 0, shapes = [], last = 0, pending = 0, raf = 0;
 
   function resize() {
@@ -45,8 +46,9 @@
     return Math.min(1, 0.45 + d / 160 * 0.55);
   }
 
-  // New shapes per second, about 3 on a laptop screen.
-  function rate() { return w * h / 330000; }
+  // New shapes per second, about 6 on a laptop screen. Shapes live half as long as they
+  // used to and twice as many start, so they twinkle twice as fast with as many on screen.
+  function rate() { return w * h / 165000; }
 
   // True if a box with this centre and half-size would touch any shape on screen.
   function overlaps(cx, cy, hx, hy) {
@@ -70,7 +72,7 @@
       var cx = ((Math.random() * cols) | 0) * PITCH + PITCH / 2;
       var cy = ((Math.random() * rows) | 0) * PITCH + PITCH / 2;
       if (overlaps(cx, cy, sw / 2, sh / 2)) continue;
-      var life = 6000 + Math.random() * 4000;   // each shape glows for 6 to 10 s
+      var life = LIFE + Math.random() * LIFE_SPREAD;
       // Silver Gray is lighter than the old grey, so the diamonds get a little more
       // opacity to stay as visible as before. Bright Red is much louder than MIT Red,
       // so its squares get less.
@@ -122,7 +124,7 @@
 
   resize();
   var now = performance.now();
-  for (var k = Math.round(rate() * 8); k > 0; k--) spawn(now, Math.random());
+  for (var k = Math.round(rate() * (LIFE + LIFE_SPREAD / 2) / 1000); k > 0; k--) spawn(now, Math.random());
   start();
 
   window.addEventListener('resize', resize);
