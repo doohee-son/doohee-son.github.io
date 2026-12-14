@@ -342,15 +342,19 @@ html.intro .name, html.intro .page-title, .intro-hide { visibility: hidden; }
 
 /* Research page */
 /* SPAD array animation on the left. The text beside it keeps to about 65 characters a line,
-   so it runs as tall as the animation: from the top of its capitals to its last baseline. */
+   so it runs as tall as the animation: from the top of its capitals to its last baseline.
+   The block sits 12px closer to the page title, since the top rows of the animation are mostly empty. */
 .research-intro {
   display: grid;
   grid-template-columns: auto minmax(0, 31rem);
   justify-content: start;
   gap: 3rem;
   align-items: start;
+  margin-top: -0.75rem;
 }
-.array { margin: 0.475rem 0 0; width: min(18.75rem, 34vw); }
+/* The outer cells of the animation are faint, so its letters seem to start a little in from its edge.
+   It sits 5px to the left, which lines its letters up with the title above. */
+.array { margin: 0.475rem 0 0; width: min(18.75rem, 34vw); position: relative; left: -5px; }
 .array canvas { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; }
 .project { margin-top: 4rem; }
 .project h2 { margin-top: 0; }
@@ -478,7 +482,7 @@ figure.photo { margin: 0; }
   .badge { justify-self: start; }
   .research-intro { grid-template-columns: 1fr; gap: 1.5rem; }
   /* SPAD array animation: as wide as the About photo, centred */
-  .array { justify-self: center; width: 100%; max-width: 18.5rem; margin: 0.25rem 0 0; }
+  .array { justify-self: center; width: 100%; max-width: 18.5rem; margin: 0.25rem 0 0; left: 0; }
   .array canvas { width: 100%; height: auto; aspect-ratio: 1 / 1; }
   .tapeouts thead { display: none; }
   .tapeouts tr { display: block; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
