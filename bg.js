@@ -14,8 +14,8 @@
   document.body.insertBefore(canvas, document.body.firstChild);
 
   var PITCH = 48;                          // spacing of the imaginary pixel grid, in CSS px
-  var SQUARE_SIZES = [12, 16, 20, 24, 30]; // red squares, in CSS px
-  var DIAMOND_WIDTHS = [10, 13, 16, 20, 24];
+  var SQUARE_SIZES = [18, 22, 26, 32, 38]; // red squares, in CSS px (no tiny ones: they looked fussy)
+  var DIAMOND_WIDTHS = [14, 17, 21, 25, 30];
   var DIAMOND_STRETCH = 1.6;               // diamonds are this many times taller than wide
   var DIAMOND_SHARE = 0.4;                 // share of shapes drawn as diamonds
   var GAP = 8;                             // minimum space between any two shapes, in CSS px
@@ -79,7 +79,7 @@
       var bright = !diamond && Math.random() < BRIGHT_SHARE;
       var peak = diamond
         ? (0.42 + Math.random() * 0.21)
-        : (0.24 + Math.random() * 0.2) * (sw > 24 ? 0.85 : 1) * (bright ? 0.55 : 1);
+        : (0.24 + Math.random() * 0.2) * (sw > 30 ? 0.85 : 1) * (bright ? 0.55 : 1);
       shapes.push({
         cx: cx, cy: cy, hx: sw / 2, hy: sh / 2, diamond: diamond,
         color: diamond ? GREY : bright ? BRIGHT : RED,
