@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <!-- style.css를 고칠 때마다 아래 v= 숫자를 하나씩 올려야 브라우저가 새 디자인을 바로 받아와 -->
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=25">
 <!-- 제목 등장 효과(title.js)가 시작될 때까지 제목을 잠깐 숨겨 둬. 2초 안에 시작하지 않으면 그냥 보여줘. -->
 <script>
 (function (d) {
@@ -27,6 +27,7 @@
 
 <nav class="site-nav" aria-label="Main">
   <div class="container">
+    <a class="logo" href="index.html" aria-label="Doo-Hee Son, home"><img src="s-logo.svg" alt="" width="28" height="28"></a>
     <a class="brand" href="index.html">D<span class="sc">oo</span>-H<span class="sc">ee</span> <span class="surname">S<span class="sc">on</span></span></a>
     <ul class="nav-links">
       <li><a href="index.html">About</a></li>
@@ -43,7 +44,7 @@
   <div class="research-intro">
     <div class="array">
       <canvas id="array" width="240" height="240" role="img"
-        aria-label="Decorative animation: photon counts on a 64 by 64 SPAD array repeatedly form and erase the words SINGLE PHOTON and the initials DHS."></canvas>
+        aria-label="Decorative animation: photon counts on a 64 by 64 SPAD array repeatedly form and erase the words SINGLE PHOTON, the initials DHS, and the S logo."></canvas>
     </div>
     <div>
       <p>A single-photon avalanche diode (SPAD) turns <strong class="kw">one photon</strong> into a measurable avalanche current, which makes it useful wherever light is scarce and timing matters: ranging, biomedical imaging, quantum optics, and space instruments. I work on CMOS SPADs across the <strong class="kw">whole device cycle</strong>, from TCAD simulation and chip design to electrical and optical characterization and gamma-ray irradiation tests.</p>
@@ -129,7 +130,8 @@
 
 <script>
 /* A 64 x 64 SPAD array that keeps counting photons: SINGLE PHOTON builds up in
-   Yonsei blue, then the initials DHS in MIT red, and the cycle repeats.
+   Yonsei blue, then the initials DHS in MIT red, then the S logo in its own
+   colours, and the cycle repeats.
    While a word builds up, photons arrive slowly at first, fastest in the middle and
    slowly again at the end, and every pixel eases toward its new colour, so the word
    settles in gently. When a word is removed, its detections leave in reverse order
@@ -155,10 +157,25 @@
   var FLASH_MIX = 0.75;        // how strongly a brand-new detection shows the flash colour
   // Site colours. Lighter shades come from mixing them with the grey pixel.
   var GREY = [232, 235, 239], BLUE = [0, 51, 119], RED = [117, 0, 20];   // unlit pixels in a light MIT silver
+  // Shapes in their own units. parts are [colour, SVG path] and do not overlap; a part
+  // without a colour takes the colour of its word. box is the part that is centred in the grid.
+  // single and dhs are traced from the two lettering images: SINGLE above PHOTON, with the
+  // box from the top of SINGLE's capitals to the foot of PHOTON's (the tails that reach
+  // above and below stay outside it), and DHS. logo is the same as s-logo.svg, in 32 x 32
+  // icon units.
+  var SHAPES = {
+    single: {"box":[0,10,414,183.5],"parts":[[null,"M0.2 202.9C0.4 202.5 4.2 184.5 8.8 162.9L17.1 123.5L13.3 118.6L9.4 113.8L31.6 113.6C45.3 113.5 55.6 113.7 58.5 114C70.8 115.4 76 122.1 74.5 134.5C72.9 147.4 67.5 156.1 58.6 160.4C53.4 162.9 49.6 163.6 40.7 163.4L33.7 163.2L35.7 153.5L37.8 143.8L44.5 143.5C50.9 143.3 51.1 143.2 52.3 141.9C53.6 140.3 54.3 137.6 53.8 135.8C53.3 134 51.2 133.5 42.7 133.5L35.1 133.5L34.5 136.1C34.2 137.6 30.8 153.3 27.1 171L20.2 203.2L10.1 203.4C2.1 203.5 0.1 203.4 0.2 202.9ZM220.2 202.9C220.5 202.3 235 134.1 235 133.7C235 133.6 231.6 133.5 227.5 133.5C220.5 133.5 220 133.4 220.2 132.6C220.3 132.1 221.3 127.6 222.3 122.6L224.2 113.5L249.1 113.5C270.7 113.5 274 113.6 274 114.2C274 115 270.7 131.1 270.2 132.6C270 133.4 269.1 133.5 262.5 133.5L255.1 133.5L254.5 136.1C254.2 137.6 250.9 153.3 247.1 171L240.2 203.2L230.1 203.4C222.1 203.5 220.1 203.4 220.2 202.9ZM379.3 173.9C369.4 163.1 361.2 154.2 361 154.1C360.8 154 359.6 159.1 358.3 165.4C357 171.6 355.6 178.3 355.1 180.1L354.4 183.5L344.4 183.5L334.4 183.5L334.7 182.4C334.8 181.8 338.6 164 343 143C347.5 122 351.3 104.6 351.4 104.4C351.6 104.2 359.7 113.5 369.5 125C385.3 143.7 387.3 145.9 387.6 144.8C387.7 144.1 388.9 139.1 390 133.6L392.1 123.6L388.7 119.2C386.7 116.7 385 114.5 384.8 114.1C384.5 113.6 387.5 113.5 399.2 113.5C412 113.5 414 113.6 414 114.3C414 114.9 397.8 191.7 397.3 193.2C397.3 193.4 389.2 184.7 379.3 173.9ZM69.7 182.4C69.8 181.8 72.7 168.3 76 152.4L82.1 123.6L78.7 119.2C76.8 116.7 75 114.5 74.8 114.1C74.5 113.6 77.5 113.5 89.2 113.5C103.4 113.5 104 113.5 104 114.5C104 115.3 99.8 135.5 99.2 137.6C98.9 138.4 99.8 138.5 111.4 138.5C122.9 138.5 124 138.4 124.2 137.6C124.3 137.1 125 133.8 125.8 130.2L127.1 123.6L123.7 119.2C121.8 116.7 120 114.5 119.8 114.1C119.5 113.6 122.5 113.5 134.2 113.5C148.4 113.5 149 113.5 149 114.4C149 115.2 136.3 175.8 134.7 182.4C134.5 183.5 134.4 183.5 124.5 183.5C119 183.5 114.5 183.4 114.5 183.3C114.5 183.2 115.6 177.9 117 171.5C118.4 165 119.5 159.5 119.5 159.1C119.5 158.6 116.9 158.5 107.1 158.6L94.8 158.8L92.2 170.8C90.7 177.3 89.6 182.9 89.5 183.1C89.5 183.3 85 183.5 79.4 183.5L69.4 183.5L69.7 182.4ZM166.5 182.7C156 179.9 148.3 171.6 146.5 161.3C144.3 148.5 150.8 133.3 162.6 123.8C167.1 120.1 174.7 116.2 180 114.7C184.9 113.4 193.7 113.4 198.2 114.9C207.6 117.8 214.4 124.8 216.8 134C217.9 138.4 217.5 146.8 216 151.8C213.7 159 210.6 164 204.9 169.9C198.3 176.6 190.4 181.1 182.4 182.7C177.6 183.7 170.2 183.7 166.5 182.7ZM286.5 182.7C276 179.9 268.3 171.6 266.5 161.3C264.3 148.5 270.8 133.3 282.6 123.8C287.1 120.1 294.7 116.2 300 114.7C304.9 113.4 313.7 113.4 318.2 114.9C327.6 117.8 334.4 124.8 336.8 134C337.9 138.4 337.5 146.8 336 151.8C333.7 159 330.6 164 324.9 169.9C318.3 176.6 310.4 181.1 302.4 182.7C297.6 183.7 290.2 183.7 286.5 182.7ZM186.3 161.6C190.3 159.6 194.6 155 196 151.2C201.7 135.9 184.2 127.4 171.9 139.5C169.3 142.2 168.1 144.2 167.2 147.8C165.8 153 166.6 156.7 170 160C172.8 162.8 174.7 163.5 179.5 163.3C182.5 163.2 183.8 162.9 186.3 161.6ZM306.3 161.6C310.3 159.6 314.6 155 316 151.2C321.7 135.9 304.2 127.4 291.9 139.5C289.3 142.2 288.1 144.2 287.2 147.8C285.8 153 286.6 156.7 290 160C292.8 162.8 294.7 163.5 299.5 163.3C302.5 163.2 303.8 162.9 306.3 161.6ZM231.1 98C231.3 96.9 232.3 92.4 233.2 88L234.9 80L233 80C226.5 80 219.4 77 214.5 72C207.7 65.3 205.2 56 207.3 45.6C210 32.5 218.8 21.4 231.6 14.7C239 10.9 241.8 10.4 256.6 10.1C269 9.9 269.5 9.9 269.5 10.8C269.5 11.3 268.6 15.8 267.6 20.8L265.7 29.8L253.7 30L241.7 30.2L238.2 32C234.6 33.8 230.6 37.4 229.2 40.2C228 42.4 227 46.4 227 48.8C227 53.3 230.8 58.3 235.2 59.5C239.2 60.6 238.9 61 241.6 48.5C242.9 42.3 244.1 36.7 244.2 36.1C244.5 35 244.6 35 254.5 35L264.5 35L264.2 36.4C264 37.1 261 51.7 257.3 68.8L250.7 99.8L240.7 99.9L230.6 100L231.1 98ZM174.8 70.4C164.9 59.6 156.7 50.7 156.5 50.6C156.3 50.5 155.1 55.6 153.8 61.9C152.5 68.1 151.1 74.8 150.6 76.6L149.9 80L139.9 80L129.9 80L130.2 78.9C130.3 78.3 134.1 60.5 138.5 39.5C143 18.5 146.8 1.1 146.9 0.9C147.1 0.7 155.2 10 165 21.5C180.8 40.2 182.8 42.4 183.1 41.3C183.2 40.6 184.4 35.6 185.5 30.1L187.6 20.1L184.2 15.7C182.2 13.2 180.5 11 180.3 10.6C180 10.1 183 10 194.7 10C207.5 10 209.5 10.1 209.5 10.8C209.5 11.4 193.3 88.2 192.8 89.7C192.8 89.9 184.7 81.2 174.8 70.4ZM39.2 79.1C39.3 78.6 40.3 74.3 41.3 69.5C42.3 64.7 43.2 60.6 43.3 60.4C43.5 60.2 51 60 60.1 60C74 60 76.8 59.9 78.1 59.2C79.3 58.6 79.5 58.2 79.4 57.1C79.2 55.3 78.2 55.1 68.1 55.1C57 55 52.6 53.9 48.6 50.3C44.3 46.4 43.1 39.2 45.5 30.8C47.7 22.5 52.1 16.8 58.4 13.5C64.1 10.7 66.2 10.4 83.6 10.1L99.5 9.9L99.5 11.1C99.5 11.7 98.6 16.2 97.6 21L95.7 29.8L81.4 30C68.2 30.2 67 30.3 66.1 31.2C64.7 32.4 64.7 33.8 66 34.5C66.5 34.8 70.1 35 74.1 35C78 35 82.8 35.2 84.8 35.5C91.9 36.4 96.8 39.3 99.1 43.9C100.1 45.9 100.2 47 100.2 51.5C100.2 57.3 98.8 62.5 96.1 67.1C93.9 70.9 89.7 74.8 85.8 76.8C79.8 79.7 77.4 80 57.1 80C40 80 38.9 79.9 39.2 79.1ZM100.3 78.4C100.5 77.5 103.8 61.8 107.7 43.5L114.8 10.2L124.6 10.1C133.9 10 134.5 10 134.5 10.9C134.5 11.6 121.1 75 120.2 78.9C119.9 80 119.8 80 109.9 80L99.9 80L100.3 78.4ZM265.1 79.1C265.3 78.6 268.1 65.1 271.5 49.1L277.7 20.1L274.2 15.7C272.2 13.2 270.5 11 270.3 10.6C270 10.1 273 10 284.7 10C298.7 10 299.5 10.1 299.5 10.9C299.5 11.4 297.2 22.4 294.5 35.2C291.8 48.1 289.5 58.9 289.5 59.3C289.5 59.9 291.3 60 299.2 60C304.6 60 309 60.2 309 60.4C309 60.7 308.1 65.1 307 70.2C305.9 75.4 305 79.7 305 79.8C305 79.9 296 80 284.9 80C265.6 80 264.9 80 265.1 79.1ZM310.2 78.9C310.3 78.3 313.2 64.8 316.5 48.9L322.6 20.1L318.8 15.2L314.9 10.2L344.5 10.1C360.8 10.1 374.3 10.1 374.4 10.3C374.7 10.5 372.1 23.8 370.9 28.1L370.5 30L355.5 30C347.2 30 340.5 30.2 340.5 30.4C340.5 30.6 339.1 37 337.5 44.7C335.8 52.3 334.5 58.9 334.5 59.3C334.5 59.9 336.9 60 349.2 60C357.5 60 364 60.2 364 60.4C364 60.7 363.1 65.1 362 70.3C360.9 75.4 360 79.7 360 79.8C360 79.9 348.7 80 334.9 80L309.9 80L310.2 78.9ZM340.5 54.3C340.5 53.7 343.1 41 344.3 36.1L344.5 35L357.1 35C366.9 35 369.6 35.1 369.4 35.6C369.3 36 368.3 40.5 367.2 45.6L365.3 55L352.9 55C342.4 55 340.5 54.9 340.5 54.3Z"]]},
+    dhs: {"box":[0,0,770,211.5],"parts":[[null,"M30 136L30 60.5L60.2 60.5L90.5 60.5L90.5 136L90.5 211.5L60.2 211.5L30 211.5L30 136ZM105.6 188.9L105.8 166.2L146.5 166C187.1 165.8 187.3 165.7 189.3 164.7C192.2 163.1 194.2 160.9 195.3 157.9C196.2 155.3 196.2 153.6 196.2 106C196.2 50.5 196.4 53.5 192.5 49.5C188.4 45.2 195 45.5 107.5 45.5L30.2 45.5L15.1 22.7L0 0L96.6 0.2C198.9 0.4 196.7 0.3 208.8 2.8C223.2 5.7 233.6 10.8 241.7 18.8C249.4 26.5 254.3 36.8 256.1 49.4C257 55.6 257 156.4 256.1 162.2C253.5 178.7 247.1 189.8 235.7 197.9C226.6 204.4 216.6 208 201 210.4C196.6 211.1 188.8 211.2 150.6 211.4L105.5 211.6L105.6 188.9ZM287 105.8L287 0L317.2 0L347.5 0L347.5 105.8L347.5 211.5L317.2 211.5L287 211.5L287 105.8ZM453 173.8L453 136L422.8 136L392.7 136L377.8 113.8C369.7 101.5 363 91.3 363 91C363 90.7 378.3 90.5 408 90.5L453 90.5L453.1 45.4L453.2 0.2L483.4 0.1L513.5 0L513.5 105.7L513.5 211.5L483.2 211.5L453 211.5L453 173.8ZM544 188.8L544 166L621.9 166L699.8 166L703 164.4C705.3 163.3 706.5 162.3 707.5 160.6C711.7 154.1 710.3 142.9 705 139C701.4 136.5 700.5 136.4 681.9 136.1L664.5 135.9L664.6 113.3L664.8 90.8L684.5 90.8C695.4 90.9 706.8 91.2 710 91.5C743.1 94.8 761.6 108 768.4 132.8C769.7 137.6 769.7 138.2 769.7 151C769.7 163.2 769.6 164.6 768.6 168.8C762.9 191.2 746.5 204.9 719.8 209.5C708.5 211.4 704.7 211.5 623.4 211.5L544 211.5L544 188.8ZM605 135.4C573.9 132.2 555.2 120.6 547.8 99.6C544.6 90.7 544 85.8 544 68.2C544 49.9 544.8 44.3 548.5 34.5C552.3 24.6 560.6 15.6 571.1 9.9C578.5 5.8 588.8 2.8 601.2 1.1C606.6 0.4 616.6 0.3 688.6 0.1L770 0L770 22.7L770 45.5L693.2 45.5C606.3 45.5 612.2 45.2 608.2 49.3C604.9 52.6 604.5 54.6 604.5 68C604.5 80.7 604.9 83.2 607.6 86.3C608.5 87.3 610.1 88.6 611.2 89.2C613.2 90.2 613.8 90.3 631.4 90.4L649.5 90.5L649.5 113.3L649.5 136L629.4 135.9C618.3 135.9 607.3 135.7 605 135.4Z"]]},
+    logo: {"box":[1.85,2.25,30.15,29.76],"parts":[["#626a73","M15.37 5.1C15.01 5.07 14.63 5.06 13.84 5.05C12.71 5.03 11.45 5.05 10.77 5.09C9.78 5.16 9.12 5.33 8.34 5.71C7.52 6.11 7 6.52 6.56 7.1C6.09 7.72 5.79 8.47 5.68 9.29C5.65 9.55 5.65 10.13 5.68 10.38C5.75 10.98 5.89 11.46 6.14 11.96C6.37 12.4 6.63 12.76 7.07 13.22C7.1 13.25 7.13 13.28 7.16 13.31L5.19 15.28C4.84 14.95 4.52 14.59 4.25 14.21C3.43 13.08 2.97 11.79 2.87 10.37C2.85 10.16 2.85 9.56 2.87 9.35C3 7.4 3.88 5.6 5.3 4.36C6.06 3.69 7.18 3.07 8.26 2.72C9.06 2.46 9.84 2.33 10.98 2.28C11.92 2.23 14.37 2.24 15.25 2.29C16.23 2.34 17.01 2.47 17.75 2.71L15.37 5.1Z"],["#8b959e","M9.9 10.56L7.16 13.31C7.13 13.28 7.1 13.25 7.07 13.22C6.63 12.76 6.37 12.4 6.14 11.96C5.89 11.46 5.75 10.98 5.68 10.38C5.65 10.13 5.65 9.55 5.68 9.29C5.79 8.47 6.09 7.72 6.56 7.1C7 6.52 7.52 6.11 8.34 5.71C9.12 5.33 9.78 5.16 10.77 5.09C11.45 5.05 12.71 5.03 13.84 5.05C14.63 5.06 15.01 5.07 15.37 5.1L12.27 8.19C11.9 8.2 11.56 8.23 11.32 8.26C10.53 8.36 9.96 8.61 9.66 8.99C9.58 9.09 9.48 9.28 9.45 9.39C9.44 9.43 9.43 9.51 9.43 9.57C9.41 9.91 9.57 10.25 9.9 10.56Z"],["#750014","M11.31 29.74C9.9 29.72 9.08 29.61 8.23 29.36C7.41 29.11 6.47 28.65 5.69 28.1C5.09 27.68 4.52 27.14 4.06 26.57C3.98 26.46 3.85 26.29 3.82 26.25C3.81 26.24 3.77 26.17 3.72 26.1C3.31 25.52 2.95 24.84 2.65 24.1C2.38 23.43 2.16 22.74 2.04 22.21C1.95 21.82 1.85 21.2 1.85 21.08C1.85 20.9 1.91 20.69 2 20.54C2.1 20.37 2.29 20.2 2.47 20.13C2.63 20.06 2.76 20.04 3.39 19.98C3.9 19.94 6.19 19.71 6.77 19.65C7.21 19.6 7.37 19.61 7.57 19.68C7.83 19.78 8.05 19.99 8.16 20.24C8.18 20.29 8.23 20.47 8.27 20.64C8.45 21.37 8.62 21.78 8.88 22.15C8.99 22.31 9.23 22.58 9.41 22.76C9.98 23.33 10.76 23.65 11.85 23.78C12.75 23.88 14.19 23.87 15.02 23.75C15.92 23.63 16.58 23.35 17.02 22.91C17.28 22.64 17.45 22.33 17.53 21.97C17.55 21.87 17.55 21.83 17.55 21.62C17.55 21.41 17.55 21.36 17.53 21.26C17.4 20.7 17.05 20.23 16.45 19.85C16.27 19.74 15.88 19.55 15.62 19.45C15.06 19.22 14.38 19.02 12.74 18.6C11.32 18.23 10.93 18.12 10.37 17.95C8.79 17.49 7.62 17 6.65 16.4L11.58 11.47C11.75 11.54 11.93 11.6 12.13 11.66C12.66 11.84 13.16 11.97 14.25 12.25C16.07 12.71 16.94 12.96 17.92 13.31C19.75 13.96 20.94 14.65 21.93 15.63C22.21 15.9 22.41 16.13 22.64 16.41C23.06 16.96 23.4 17.54 23.65 18.18C24.22 19.6 24.4 21.37 24.12 22.97C23.94 24.05 23.54 25.08 22.95 26.01C22.49 26.73 21.92 27.37 21.3 27.86C21.08 28.04 21 28.1 20.77 28.25C19.91 28.83 18.91 29.27 17.95 29.49C17.33 29.63 16.73 29.7 15.76 29.73C15.41 29.75 11.9 29.76 11.31 29.74ZM14.71 8.34L19.53 3.52C19.97 3.78 20.38 4.07 20.77 4.39C20.96 4.55 21.44 5.03 21.6 5.23C22.02 5.74 22.39 6.32 22.67 6.91C22.77 7.13 22.96 7.6 23.07 7.91C23.28 8.48 23.38 8.91 23.46 9.59C23.51 9.95 23.52 10.13 23.49 10.27C23.43 10.64 23.19 10.93 22.85 11.05C22.72 11.1 22.6 11.12 22.3 11.13C22.16 11.13 21.89 11.14 21.69 11.15C21.5 11.16 21.18 11.17 20.97 11.18C20.77 11.18 20.33 11.2 20 11.21C18.14 11.28 17.92 11.28 17.8 11.26C17.45 11.2 17.15 10.97 17.02 10.65C17.01 10.61 16.97 10.49 16.94 10.38C16.85 10.03 16.73 9.69 16.63 9.51C16.46 9.19 16.2 8.95 15.79 8.75C15.61 8.66 15.14 8.47 14.96 8.41C14.88 8.39 14.79 8.36 14.71 8.34Z"],["#003377","M25.54 24.14H29.14A1.01 1.01 0 0 1 30.15 25.15V28.75A1.01 1.01 0 0 1 29.14 29.76H25.54A1.01 1.01 0 0 1 24.53 28.75V25.15A1.01 1.01 0 0 1 25.54 24.14Z"]]}
+  };
   // Each word settles into one site colour; its detections flash in the other.
+  // The logo takes each pixel's colour from the logo (dark silver gray, silver gray,
+  // MIT red, Yonsei blue); its stray counts show in MIT red and its detections flash in blue.
+  // span: how many of the 64 pixels the wider side of the box takes up.
   var WORDS = [
-    { lines: ['SINGLE', 'PHOTON'], ink: BLUE, spark: RED },
-    { lines: ['DHS'], ink: RED, spark: BLUE }
+    { shape: SHAPES.single, span: 60, ink: BLUE, spark: RED },
+    { shape: SHAPES.dhs, span: 58, ink: RED, spark: BLUE },
+    { shape: SHAPES.logo, span: 38, ink: RED, spark: BLUE }
   ];
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -195,49 +212,60 @@
     return u * u * (3 - 2 * u);
   }
 
-  // Draw the word at 4x resolution and average it down to 64 x 64 weights.
-  function buildMask(lines) {
-    var S = 4, W = N * S, two = lines.length > 1;
+  // Draw a shape at 4x resolution, its box centred with the top-left corner on a whole
+  // pixel so that straight edges stay crisp. Each of the 64 x 64 pixels gets a weight from
+  // how much of it the shape covers, and the colour of the part that covers most of it;
+  // pixels the shape misses keep the word's own colour for their stray counts.
+  function buildShape(w) {
+    var S = 4, W = N * S, bx = w.shape.box;
     var off = document.createElement('canvas');
     off.width = W; off.height = W;
     var o = off.getContext('2d');
-    var family = '"Helvetica Neue", Arial, sans-serif';
-    var squeeze = two ? 0.82 : 1;
-    var fontSize = (two ? 24 : 48) * S;
-    var maxWidth = (two ? 60 : 58) * S;
-    o.font = '700 ' + fontSize + 'px ' + family;
-    var widest = 0;
-    lines.forEach(function (l) { widest = Math.max(widest, o.measureText(l).width * squeeze); });
-    if (widest > maxWidth) {
-      fontSize = Math.floor(fontSize * maxWidth / widest);
-      o.font = '700 ' + fontSize + 'px ' + family;
-    }
-    o.textAlign = 'center';
-    o.textBaseline = 'middle';
-    o.fillStyle = '#000';
-    var lineHeight = fontSize * 1.12;
-    var top = W / 2 - (lines.length - 1) * lineHeight / 2 + S;
-    lines.forEach(function (l, k) {
-      o.save();
-      o.translate(W / 2, top + k * lineHeight);
-      o.scale(squeeze, 1);
-      o.fillText(l, 0, 0);
-      o.restore();
+    var sc = w.span / Math.max(bx[2] - bx[0], bx[3] - bx[1]);
+    var left = Math.round((N - sc * (bx[2] - bx[0])) / 2);
+    var top = Math.round((N - sc * (bx[3] - bx[1])) / 2);
+    o.setTransform(sc * S, 0, 0, sc * S, (left - sc * bx[0]) * S, (top - sc * bx[1]) * S);
+    var cols = w.shape.parts.map(function (p) {
+      var col = w.ink;
+      if (p[0]) {
+        var h = parseInt(p[0].slice(1), 16);
+        col = [h >> 16, (h >> 8) & 255, h & 255];
+      }
+      o.fillStyle = 'rgb(' + col.join(',') + ')';
+      o.fill(new Path2D(p[1]));
+      return col;
     });
     var data = o.getImageData(0, 0, W, W).data;
-    var out = new Float32Array(N * N);
+    var weights = new Float32Array(N * N), inks = new Uint8Array(N * N * 3);
+    var votes = new Float32Array(cols.length);
     for (var y = 0; y < N; y++) {
       for (var x = 0; x < N; x++) {
         var sum = 0;
+        votes.fill(0);
         for (var dy = 0; dy < S; dy++) {
-          for (var dx = 0; dx < S; dx++) sum += data[((y * S + dy) * W + x * S + dx) * 4 + 3];
+          for (var dx = 0; dx < S; dx++) {
+            var q = ((y * S + dy) * W + x * S + dx) * 4, al = data[q + 3];
+            if (!al) continue;
+            sum += al;
+            var best = 0, bd = 1e9;
+            for (var c = 0; c < cols.length; c++) {
+              var dr = data[q] - cols[c][0], dg = data[q + 1] - cols[c][1], db = data[q + 2] - cols[c][2];
+              var dd = dr * dr + dg * dg + db * db;
+              if (dd < bd) { bd = dd; best = c; }
+            }
+            votes[best] += al;
+          }
         }
-        var a = sum / (S * S * 255);
-        a = a > 0.45 ? 1 : a * 0.4;  // sharpen the letter edges
-        out[y * N + x] = DARK + (1 - DARK) * a;
+        var i = y * N + x, a = sum / (S * S * 255);
+        a = a > 0.45 ? 1 : a * 0.4;  // sharpen the edges
+        weights[i] = DARK + (1 - DARK) * a;
+        var win = 0;
+        for (c = 1; c < cols.length; c++) if (votes[c] > votes[win]) win = c;
+        var ink = sum ? cols[win] : w.ink;
+        inks[i * 3] = ink[0]; inks[i * 3 + 1] = ink[1]; inks[i * 3 + 2] = ink[2];
       }
     }
-    return out;
+    return { weights: weights, inks: inks };
   }
 
   function startWord(s, word, now) {
@@ -321,8 +349,8 @@
     var A = slots[0], B = slots[1];
     var fA = dt < 0 || A.phase === 'rewind' || A.phase === 'gone' ? 1 : ease60;
     var fB = dt < 0 || B.phase === 'rewind' || B.phase === 'gone' ? 1 : ease60;
-    var inkA = WORDS[A.word].ink, sparkA = WORDS[A.word].spark;
-    var inkB = WORDS[B.word].ink, sparkB = WORDS[B.word].spark;
+    var inkA = inks[A.word], sparkA = WORDS[A.word].spark;
+    var inkB = inks[B.word], sparkB = WORDS[B.word].spark;
     var pitch = size / N, cell = pitch * 0.8;
     ctx.clearRect(0, 0, size, size);
     for (var y = 0; y < N; y++) {
@@ -333,10 +361,10 @@
         var a = 0.95 * A.shown[i], bb = 0.95 * B.shown[i], tot = a + bb;
         var r = GREY[0], g = GREY[1], b = GREY[2];
         if (tot > 0.0005) {
-          var wa = a / tot, wb = bb / tot, k = tot < 1 ? tot : 1;
-          r += (inkA[0] * wa + inkB[0] * wb - GREY[0]) * k;
-          g += (inkA[1] * wa + inkB[1] * wb - GREY[1]) * k;
-          b += (inkA[2] * wa + inkB[2] * wb - GREY[2]) * k;
+          var wa = a / tot, wb = bb / tot, k = tot < 1 ? tot : 1, p = i * 3;
+          r += (inkA[p] * wa + inkB[p] * wb - GREY[0]) * k;
+          g += (inkA[p + 1] * wa + inkB[p + 1] * wb - GREY[1]) * k;
+          b += (inkA[p + 2] * wa + inkB[p + 2] * wb - GREY[2]) * k;
         }
         var m;
         if (A.flash[i] > 0.02) {
@@ -387,7 +415,12 @@
     pausedAt = performance.now();
   }
 
-  masks = WORDS.map(function (w) { return buildMask(w.lines); });
+  var inks = [];
+  masks = WORDS.map(function (w) {
+    var m = buildShape(w);
+    inks.push(m.inks);
+    return m.weights;
+  });
   resize();
 
   if (reduceMotion) {
